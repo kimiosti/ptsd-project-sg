@@ -1,10 +1,7 @@
-﻿using System;
-using _Kimi.Scripts.Core.Timer;
+﻿using _Kimi.Scripts.Core.Timer;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
-
-// TODO - implement start of card game
 
 namespace _Kimi.Scripts.Core.MainMenu
 {
@@ -39,7 +36,7 @@ namespace _Kimi.Scripts.Core.MainMenu
 
         public void OnPlayCardsClicked()
         {
-            this.welcomeMessageText.text = "Feature to be implemented, stay tuned!";
+            SceneManager.LoadScene("CardGameScene");
         }
 
         public void OnRelaxationExercisesClicked()
