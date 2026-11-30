@@ -4,9 +4,10 @@ using System.Linq;
 using _Kimi.Scripts.Core.Utils;
 using _Kimi.Scripts.Gameplay.CardGame;
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 // TODO - implement CPU exchange behavior
-// TODO - check game win conditions
 
 namespace _Kimi.Scripts.Core.CardGame
 {
@@ -17,6 +18,9 @@ namespace _Kimi.Scripts.Core.CardGame
         [SerializeField] private PlayerHandController playerHandController;
         [SerializeField] private CpuHandController cpuHandController;
         [SerializeField] private DeckPileController deckAndPileController;
+        [SerializeField] private Button newGameButton;
+        [SerializeField] private Button quitToMenuButton;
+        [SerializeField] private Text gameResultText;
 
         private void Awake()
         {
@@ -24,8 +28,17 @@ namespace _Kimi.Scripts.Core.CardGame
             this.deckAndPileController.OnPileClicked += HandlePileClick;
         }
 
-        private void Start()
+        public void QuitToMainMenu()
         {
+            SceneManager.LoadScene("MainMenuScene");
+        }
+
+        public void StartGame()
+        {
+            this.newGameButton.gameObject.SetActive(false);
+            this.quitToMenuButton.gameObject.SetActive(false);
+            this.gameResultText.gameObject.SetActive(false);
+
             _deck = GenerateShuffledDeck();
 
             deckAndPileController.ShowDeck(_deck);
@@ -150,6 +163,12 @@ namespace _Kimi.Scripts.Core.CardGame
 
                         this.DrawFromDeck(this.playerHandController);
 
+                        if (this._deck.Count == 0 && this.playerHandController.handSize == 0 && this.playerHandController.coveredCards == 0)
+                        {
+                            this.ClearTableAndShowButtons(true);
+                            break;
+                        }
+
                         this.CheckMovePossibilityAndPickUpPile(this.cpuHandController);
 
                         this.cpuHandController.SelectCards(this.deckAndPileController.TopOfPile);
@@ -160,14 +179,32 @@ namespace _Kimi.Scripts.Core.CardGame
                         }
                         this.cpuHandController.PlaySelected();
 
+                        this.CheckMoveAdmissibilityAndPickUpPile(this.cpuHandController);
+
                         this.DrawFromDeck(this.cpuHandController);
 
-                        this.CheckMoveAdmissibilityAndPickUpPile(this.cpuHandController);
+                        if (this._deck.Count == 0 && this.cpuHandController.handSize == 0 && this.cpuHandController.coveredCards == 0)
+                        {
+                            this.ClearTableAndShowButtons(false);
+                            break;
+                        }
 
                         this.CheckMovePossibilityAndPickUpPile(this.playerHandController);
                     }
                     break;
             }
+        }
+
+        private void ClearTableAndShowButtons(bool playerWon)
+        {
+            this.playerHandController.FlushAll();
+            this.cpuHandController.FlushAll();
+            this.deckAndPileController.FlushAll();
+
+            this.gameResultText.text = playerWon ? "Congratulations! You win!" : "CPU wins.\nBetter luck next time!";
+            this.gameResultText.gameObject.SetActive(true);
+            this.newGameButton.gameObject.SetActive(true);
+            this.quitToMenuButton.gameObject.SetActive(true);
         }
 
         private void CheckAndFlushPile()
