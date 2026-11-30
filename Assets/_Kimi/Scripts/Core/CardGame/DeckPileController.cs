@@ -72,6 +72,7 @@ namespace _Kimi.Scripts.Core.CardGame
 
         public void FlushPile()
         {
+            foreach (var entry in this._pile) entry.Key.gameObject.SetActive(false);
             this.TopOfPile = null;
             this._pile.Clear();
             this.ShowEmptyPile();
@@ -85,6 +86,16 @@ namespace _Kimi.Scripts.Core.CardGame
                 if (entry.Value != null) pile.Add(entry.Value);
             }
             return pile;
+        }
+
+        public void FlushAll()
+        {
+            foreach (var entry in this._deck) entry.Key.gameObject.SetActive(false);
+            this._deck.Clear();
+
+            foreach (var entry in this._pile) entry.Key.gameObject.SetActive(false);
+            this._pile.Clear();
+            this.TopOfPile = null;
         }
 
         private void AddCard(GameObject containerObj, Dictionary<CardView, CardData> container, CardData card, Sprite sprite, bool clickable)
