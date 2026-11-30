@@ -139,6 +139,20 @@ namespace _Kimi.Scripts.Core.CardGame
             return c;
         }
 
+        public void FlushAll()
+        {
+            foreach (var entry in this.hand) entry.Key.gameObject.SetActive(false);
+            foreach (var entry in this.tableOpen) entry.Key.gameObject.SetActive(false);
+            foreach (var entry in this.tableCovered) entry.Key.gameObject.SetActive(false);
+
+            this.selected.Clear();
+            this.handSize = this.selected.Count;
+            this.tableOpen.Clear();
+            this.openCards = this.tableOpen.Count;
+            this.tableCovered.Clear();
+            this.coveredCards = this.tableCovered.Count;
+        }
+
         private void AddTo(GameObject container, FieldType field, CardData card)
         {
             var cardObject = Instantiate(cardPrefab, container.transform.position, Quaternion.identity, container.transform);
