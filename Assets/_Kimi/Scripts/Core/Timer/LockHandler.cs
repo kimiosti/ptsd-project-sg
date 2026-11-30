@@ -4,23 +4,45 @@ using UnityEngine;
 
 namespace _Kimi.Scripts.Core.Timer
 {
-    public class LockHandler: MonoBehaviour
+    public static class LockHandler
     {
-        private const string FileReferencePath = "Assets/Resources/Timer/lock_time"; // TODO - modify to point at right path
+        private const string ReferenceFileDirectory = "Assets/Resources/Timer/";
+        private const string ReferenceFileName = "lock_time";
         private static readonly TimeSpan LockDuration = new TimeSpan(0, 3, 0); // TODO - modify to fix right time suspension amount
 
-        public void SetLockTime()
+        public static void SetLockTime()
         {
+            if (!File.Exists(ReferenceFileDirectory + ReferenceFileName))
+            {
+                Directory.CreateDirectory(Path.GetDirectoryName(ReferenceFileDirectory) ?? string.Empty);
+                File.Create(ReferenceFileDirectory + ReferenceFileName).Close();
+            }
             var lockTime = DateTime.Now;
-            File.WriteAllText(FileReferencePath, lockTime.ToString("yyyy-MM-dd HH:mm:ss"));
+            File.WriteAllText
+            (
+                ReferenceFileDirectory + ReferenceFileName,
+                lockTime.ToString("yyyy-MM-dd HH:mm:ss")
+            );
         }
 
-        public bool CheckGameLocked()
+        public static bool CheckGameLocked()
         {
-            if (!File.Exists(FileReferencePath)) return false;
+            if (!File.Exists(ReferenceFileDirectory + ReferenceFileName)) return false;
             var now = DateTime.Now;
-            var timeSinceLock = now.Subtract(DateTime.Parse(File.ReadAllText(FileReferencePath)));
+            var timeSinceLock = now.Subtract
+            (
+                DateTime.Parse(File.ReadAllText(ReferenceFileDirectory + ReferenceFileName))
+            );
             return timeSinceLock < LockDuration;
+        }
+
+        public static TimeSpan GetTimeLeft()
+        {
+            var timeSinceLock = DateTime.Now.Subtract
+            (
+                DateTime.Parse(File.ReadAllText(ReferenceFileDirectory + ReferenceFileName))
+            );
+            return LockDuration.Subtract(timeSinceLock);
         }
     }
 }
