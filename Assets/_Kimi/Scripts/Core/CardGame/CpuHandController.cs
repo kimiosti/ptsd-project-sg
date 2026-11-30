@@ -30,6 +30,7 @@ namespace _Kimi.Scripts.Core.CardGame
             foreach (var entry in collection)
             {
                 this.ToggleSelect(entry.Value);
+                break;
             }
         }
 
