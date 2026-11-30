@@ -12,28 +12,28 @@ namespace _Kimi.Scripts.Core.CardGame
         public int handSize;
         public int openCards;
         public int coveredCards;
-        public readonly List<CardData> Selected = new();
-        protected bool IsPlayer;
+        public readonly List<CardData> selected = new();
+        protected bool isPlayer;
         [SerializeField] protected GameObject cardPrefab;
         [SerializeField] protected GameObject[] tableCards = new GameObject[3];
         [SerializeField] protected GameObject handContainer;
-        protected readonly Dictionary<CardView, CardData> TableCovered = new();
-        protected readonly Dictionary<CardView, CardData> TableOpen = new();
-        protected readonly Dictionary<CardView, CardData> Hand = new();
+        protected readonly Dictionary<CardView, CardData> tableCovered = new();
+        protected readonly Dictionary<CardView, CardData> tableOpen = new();
+        protected readonly Dictionary<CardView, CardData> hand = new();
 
         public void Deal(FieldType field, CardData card)
         {
             var container = field switch
             {
-                FieldType.TableCovered => tableCards[TableCovered.Count],
-                FieldType.TableOpen => tableCards[TableOpen.Count],
+                FieldType.TableCovered => tableCards[tableCovered.Count],
+                FieldType.TableOpen => tableCards[tableOpen.Count],
                 _ => handContainer
             };
 
             this.AddTo(container, field, card);
-            this.handSize = this.Hand.Count;
-            this.openCards = this.TableOpen.Count;
-            this.coveredCards = this.TableCovered.Count;
+            this.handSize = this.hand.Count;
+            this.openCards = this.tableOpen.Count;
+            this.coveredCards = this.tableCovered.Count;
         }
 
         public virtual void SwapCards(CardData tableCard, CardData handCard)
@@ -41,12 +41,12 @@ namespace _Kimi.Scripts.Core.CardGame
             CardView handCardView = null;
             CardView tableCardView = null;
 
-            foreach (var entry in this.Hand)
+            foreach (var entry in this.hand)
             {
                 if (entry.Value == handCard) handCardView = entry.Key;
             }
 
-            foreach (var entry in this.TableOpen)
+            foreach (var entry in this.tableOpen)
             {
                 if (entry.Value == tableCard) tableCardView = entry.Key;
             }
@@ -55,7 +55,7 @@ namespace _Kimi.Scripts.Core.CardGame
             {
                 if (handCardView != null && elem == handCardView)
                 {
-                    this.Hand.Remove(handCardView);
+                    this.hand.Remove(handCardView);
                     elem.gameObject.SetActive(false);
                     this.AddTo(handContainer, FieldType.Hand, tableCard);
                 }
@@ -67,7 +67,7 @@ namespace _Kimi.Scripts.Core.CardGame
                 {
                     if (tableCardView != null && elem == tableCardView)
                     {
-                        this.TableOpen.Remove(tableCardView);
+                        this.tableOpen.Remove(tableCardView);
                         elem.gameObject.SetActive(false);
                         this.AddTo(tableCardContainer, FieldType.TableOpen, handCard);
                     }
@@ -77,53 +77,53 @@ namespace _Kimi.Scripts.Core.CardGame
 
         public virtual void ToggleSelect(CardData card)
         {
-            if (this.Selected.Contains(card))
+            if (this.selected.Contains(card))
             {
-                this.Selected.Remove(card);
+                this.selected.Remove(card);
             } else
             {
-                this.Selected.Add(card);
+                this.selected.Add(card);
             }
         }
 
         public void PlaySelected()
         {
-            foreach (var selected in this.Selected)
+            foreach (var cardData in this.selected)
             {
                 CardView cardView = null;
                 Dictionary<CardView, CardData> dict = null;
 
-                foreach (var entry in this.TableCovered)
+                foreach (var entry in this.tableCovered)
                 {
-                    if (entry.Value == selected)
+                    if (entry.Value == cardData)
                     {
                         cardView = entry.Key;
-                        dict = this.TableCovered;
+                        dict = this.tableCovered;
                     }
                 }
-                foreach (var entry in this.TableOpen)
+                foreach (var entry in this.tableOpen)
                 {
-                    if (entry.Value == selected)
+                    if (entry.Value == cardData)
                     {
                         cardView = entry.Key;
-                        dict = this.TableOpen;
+                        dict = this.tableOpen;
                     }
                 }
-                foreach (var entry in this.Hand)
+                foreach (var entry in this.hand)
                 {
-                    if (entry.Value == selected)
+                    if (entry.Value == cardData)
                     {
                         cardView = entry.Key;
-                        dict = this.Hand;
+                        dict = this.hand;
                     }
                 }
                 dict?.Remove(cardView);
                 cardView?.gameObject.SetActive(false);
             }
-            this.Selected.Clear();
-            this.handSize = this.Hand.Count;
-            this.openCards = this.TableOpen.Count;
-            this.coveredCards = this.TableCovered.Count;
+            this.selected.Clear();
+            this.handSize = this.hand.Count;
+            this.openCards = this.tableOpen.Count;
+            this.coveredCards = this.tableCovered.Count;
         }
 
         public int CountAvailableMoves(FieldType field, CardData topOfPile)
@@ -149,11 +149,11 @@ namespace _Kimi.Scripts.Core.CardGame
                 {
                     FieldType.TableCovered => SpriteRetriever.CardBackSprite(),
                     FieldType.TableOpen => SpriteRetriever.CardSprite(card.CardSuit, card.CardRank),
-                    _ => IsPlayer ? SpriteRetriever.CardSprite(card.CardSuit, card.CardRank) : SpriteRetriever.CardBackSprite()
+                    _ => isPlayer ? SpriteRetriever.CardSprite(card.CardSuit, card.CardRank) : SpriteRetriever.CardBackSprite()
                 }
             );
             cardView.SetVisible(true);
-            cardView.SetClickable(this.IsPlayer);
+            cardView.SetClickable(this.isPlayer);
 
             cardView.OnCardClicked += this.HandleCardClick;
 
@@ -164,21 +164,21 @@ namespace _Kimi.Scripts.Core.CardGame
         {
             return fieldType switch
             {
-                FieldType.TableCovered => TableCovered,
-                FieldType.TableOpen => TableOpen,
-                _ => Hand,
+                FieldType.TableCovered => tableCovered,
+                FieldType.TableOpen => tableOpen,
+                _ => hand,
             };
         }
 
         private void HandleCardClick(CardView cardView)
         {
-            if (this.Hand.TryGetValue(cardView, out var valueHand))
+            if (this.hand.TryGetValue(cardView, out var valueHand))
             {
                 this.OnCardClicked?.Invoke(FieldType.Hand, valueHand);            
-            } else if (this.TableOpen.TryGetValue(cardView, out var valueTableOpen))
+            } else if (this.tableOpen.TryGetValue(cardView, out var valueTableOpen))
             {
                 this.OnCardClicked?.Invoke(FieldType.TableOpen, valueTableOpen);
-            } else if (this.TableCovered.TryGetValue(cardView, out var valueTableCovered))
+            } else if (this.tableCovered.TryGetValue(cardView, out var valueTableCovered))
             {
                 this.OnCardClicked?.Invoke(FieldType.TableCovered, valueTableCovered);
             }

@@ -89,8 +89,8 @@ namespace _Kimi.Scripts.Core.CardGame
 
         private void AddCard(GameObject containerObj, Dictionary<CardView, CardData> container, CardData card, Sprite sprite, bool clickable)
         {
-            GameObject cardObj = Instantiate(cardPrefab, containerObj.transform.position, Quaternion.identity, containerObj.transform);
-            CardView cardView = cardObj.GetComponent<CardView>();
+            var cardObj = Instantiate(cardPrefab, containerObj.transform.position, Quaternion.identity, containerObj.transform);
+            var cardView = cardObj.GetComponent<CardView>();
 
             container.Add(cardView, card);
             cardView.SetSprite(sprite);

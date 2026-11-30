@@ -8,20 +8,20 @@ namespace _Kimi.Scripts.Core.CardGame
     {
         public void Awake()
         {
-            this.IsPlayer = false;
+            this.isPlayer = false;
         }
 
         public void SelectCards(CardData topOfPile)
         {
             if (this.handSize > 0)
             {
-                this.PickBest(this.Hand, topOfPile);
+                this.PickBest(this.hand, topOfPile);
             } else if (this.handSize == 0 && this.openCards > 0)
             {
-                this.PickBest(this.TableOpen, topOfPile);
+                this.PickBest(this.tableOpen, topOfPile);
             } else
             {
-                this.PickFirst(this.TableCovered);
+                this.PickFirst(this.tableCovered);
             }
         }
 

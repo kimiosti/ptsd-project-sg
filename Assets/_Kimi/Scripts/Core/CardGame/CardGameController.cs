@@ -75,13 +75,13 @@ namespace _Kimi.Scripts.Core.CardGame
                     {
                         this.playerHandController.ToggleSelect(card);
 
-                        if (this.playerHandController.Selected.Count > 1)
+                        if (this.playerHandController.selected.Count > 1)
                         {
-                            this.playerHandController.ToggleSelect(this.playerHandController.Selected[0]);
+                            this.playerHandController.ToggleSelect(this.playerHandController.selected[0]);
                         }
-                    } else if (field == FieldType.TableOpen && this.playerHandController.Selected.Count > 0)
+                    } else if (field == FieldType.TableOpen && this.playerHandController.selected.Count > 0)
                     {
-                        this.playerHandController.SwapCards(card, this.playerHandController.Selected[0]);
+                        this.playerHandController.SwapCards(card, this.playerHandController.selected[0]);
                     }
                     break;
 
@@ -97,10 +97,10 @@ namespace _Kimi.Scripts.Core.CardGame
                             ))
                         {
                             this.playerHandController.ToggleSelect(card);
-                            if (this.playerHandController.Selected.Count > 1)
+                            if (this.playerHandController.selected.Count > 1)
                             {
                                 List<CardData> toDeselect = new();
-                                foreach (var selectedCard in this.playerHandController.Selected)
+                                foreach (var selectedCard in this.playerHandController.selected)
                                 {
                                     if (selectedCard.CardRank != card.CardRank) toDeselect.Add(selectedCard);
                                 }
@@ -116,7 +116,7 @@ namespace _Kimi.Scripts.Core.CardGame
                         && this.playerHandController.openCards == 0
                     )
                     {
-                        List<CardData> toDeselect = new(this.playerHandController.Selected);
+                        List<CardData> toDeselect = new(this.playerHandController.selected);
                         foreach (var cardToDeselect in toDeselect)
                         {
                             this.playerHandController.ToggleSelect(cardToDeselect);
@@ -137,9 +137,9 @@ namespace _Kimi.Scripts.Core.CardGame
                     break;
 
                 default:
-                    if (this.playerHandController.Selected.Count > 0)
+                    if (this.playerHandController.selected.Count > 0)
                     {
-                        foreach (var selectedCard in this.playerHandController.Selected)
+                        foreach (var selectedCard in this.playerHandController.selected)
                         {
                             this.deckAndPileController.AddToPile(selectedCard);
                             this.CheckAndFlushPile();
@@ -153,7 +153,7 @@ namespace _Kimi.Scripts.Core.CardGame
                         this.CheckMovePossibilityAndPickUpPile(this.cpuHandController);
 
                         this.cpuHandController.SelectCards(this.deckAndPileController.TopOfPile);
-                        foreach (var card in this.cpuHandController.Selected)
+                        foreach (var card in this.cpuHandController.selected)
                         {
                             this.deckAndPileController.AddToPile(card);
                             this.CheckAndFlushPile();

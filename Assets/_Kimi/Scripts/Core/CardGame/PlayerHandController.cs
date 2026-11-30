@@ -8,36 +8,36 @@ namespace _Kimi.Scripts.Core.CardGame
     {
         public void Awake()
         {
-            this.IsPlayer = true;
+            this.isPlayer = true;
         }
 
         public override void SwapCards(CardData tableCard, CardData handCard)
         {
-            this.Selected.Clear();
+            this.selected.Clear();
             base.SwapCards(tableCard, handCard);
         }
 
         public override void ToggleSelect(CardData card)
         {
             base.ToggleSelect(card);
-            this.ToggleSelectView(card, this.Selected.Contains(card));
+            this.ToggleSelectView(card, this.selected.Contains(card));
         }
 
         private void ToggleSelectView(CardData card, bool isSelected)
         {
             CardView cardView = null;
 
-            foreach (var entry in this.TableCovered)
+            foreach (var entry in this.tableCovered)
             {
                 if (entry.Value == card) cardView = entry.Key;
             }
 
-            foreach (var entry in this.TableOpen)
+            foreach (var entry in this.tableOpen)
             {
                 if (entry.Value == card) cardView = entry.Key;
             }
 
-            foreach (var entry in this.Hand)
+            foreach (var entry in this.hand)
             {
                 if (entry.Value == card) cardView = entry.Key;
             }
