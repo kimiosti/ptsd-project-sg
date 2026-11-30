@@ -6,32 +6,31 @@ namespace _Kimi.Scripts.Core.Timer
 {
     public static class LockHandler
     {
-        private const string ReferenceFileDirectory = "Assets/Resources/Timer/";
-        private const string ReferenceFileName = "lock_time";
+        private const string ReferenceFileName = "lock_time.txt";
         private static readonly TimeSpan LockDuration = new TimeSpan(0, 3, 0); // TODO - modify to fix right time suspension amount
 
         public static void SetLockTime()
         {
-            if (!File.Exists(ReferenceFileDirectory + ReferenceFileName))
+            if (!File.Exists(Application.persistentDataPath + "/" + ReferenceFileName))
             {
-                Directory.CreateDirectory(Path.GetDirectoryName(ReferenceFileDirectory) ?? string.Empty);
-                File.Create(ReferenceFileDirectory + ReferenceFileName).Close();
+                //Directory.CreateDirectory(Path.GetDirectoryName(ReferenceFileDirectory) ?? string.Empty);
+                File.Create(Application.persistentDataPath + "/" + ReferenceFileName).Close();
             }
             var lockTime = DateTime.Now;
             File.WriteAllText
             (
-                ReferenceFileDirectory + ReferenceFileName,
+                Application.persistentDataPath + "/" + ReferenceFileName,
                 lockTime.ToString("yyyy-MM-dd HH:mm:ss")
             );
         }
 
         public static bool CheckGameLocked()
         {
-            if (!File.Exists(ReferenceFileDirectory + ReferenceFileName)) return false;
+            if (!File.Exists(Application.persistentDataPath + "/" + ReferenceFileName)) return false;
             var now = DateTime.Now;
             var timeSinceLock = now.Subtract
             (
-                DateTime.Parse(File.ReadAllText(ReferenceFileDirectory + ReferenceFileName))
+                DateTime.Parse(File.ReadAllText(Application.persistentDataPath + "/" + ReferenceFileName))
             );
             return timeSinceLock < LockDuration;
         }
@@ -40,7 +39,7 @@ namespace _Kimi.Scripts.Core.Timer
         {
             var timeSinceLock = DateTime.Now.Subtract
             (
-                DateTime.Parse(File.ReadAllText(ReferenceFileDirectory + ReferenceFileName))
+                DateTime.Parse(File.ReadAllText(Application.persistentDataPath + "/" + ReferenceFileName))
             );
             return LockDuration.Subtract(timeSinceLock);
         }
