@@ -2078,12 +2078,24 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 4751f5383792d5c4fa87f1ef4d5506d1, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4751f5383792d5c4fa87f1ef4d5506d1, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4751f5383792d5c4fa87f1ef4d5506d1, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4751f5383792d5c4fa87f1ef4d5506d1, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4751f5383792d5c4fa87f1ef4d5506d1, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0
+      value: -4.19
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4751f5383792d5c4fa87f1ef4d5506d1, type: 3}
       propertyPath: m_LocalPosition.z
@@ -2197,16 +2209,16 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 4751f5383792d5c4fa87f1ef4d5506d1, type: 3}
-      insertIndex: 2
+      insertIndex: -1
       addedObject: {fileID: 1211072275}
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 4751f5383792d5c4fa87f1ef4d5506d1, type: 3}
-      insertIndex: 4
+      insertIndex: -1
       addedObject: {fileID: 1166603811}
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 4751f5383792d5c4fa87f1ef4d5506d1, type: 3}
-      insertIndex: 5
+      insertIndex: -1
       addedObject: {fileID: 1423556417}
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 4751f5383792d5c4fa87f1ef4d5506d1, type: 3}
-      insertIndex: 7
+      insertIndex: -1
       addedObject: {fileID: 356520128}
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 4751f5383792d5c4fa87f1ef4d5506d1, type: 3}
       insertIndex: -1
