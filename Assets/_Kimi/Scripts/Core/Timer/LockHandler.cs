@@ -13,7 +13,6 @@ namespace _Kimi.Scripts.Core.Timer
         {
             if (!File.Exists(Application.persistentDataPath + "/" + ReferenceFileName))
             {
-                //Directory.CreateDirectory(Path.GetDirectoryName(ReferenceFileDirectory) ?? string.Empty);
                 File.Create(Application.persistentDataPath + "/" + ReferenceFileName).Close();
             }
             var lockTime = DateTime.Now;
@@ -24,7 +23,7 @@ namespace _Kimi.Scripts.Core.Timer
             );
         }
 
-        public static bool CheckGameLocked()
+        public static bool IsGameLocked()
         {
             if (!File.Exists(Application.persistentDataPath + "/" + ReferenceFileName)) return false;
             var now = DateTime.Now;
