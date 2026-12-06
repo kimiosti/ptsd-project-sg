@@ -6,6 +6,8 @@ namespace _Kimi.Scripts.Core.CardGame
 {
     public class PlayerHandController: HandController
     {
+        private const float SHIFT_AMOUNT = 0.06f;
+        
         public override void SwapCards(CardData tableCard, CardData handCard)
         {
             this.selected.Clear();
@@ -41,7 +43,7 @@ namespace _Kimi.Scripts.Core.CardGame
             {
                 cardView.transform.position = cardView.transform.position + new Vector3(
                     0,
-                    isSelected ? 15 : -15,
+                    isSelected ? SHIFT_AMOUNT : -SHIFT_AMOUNT,
                     0
                 );    
             }
