@@ -278,6 +278,7 @@ MonoBehaviour:
   handSize: 0
   openCards: 0
   coveredCards: 0
+  isPlayer: 0
   cardPrefab: {fileID: 4865737575893354653, guid: 91d606a51ad427c4a9e10409d938623c, type: 3}
   tableCards:
   - {fileID: 641473318}
@@ -310,6 +311,7 @@ GameObject:
   - component: {fileID: 171366536}
   - component: {fileID: 171366538}
   - component: {fileID: 171366537}
+  - component: {fileID: 171366539}
   m_Layer: 0
   m_Name: PlayerTableCardsContainer
   m_TagString: Untagged
@@ -388,6 +390,23 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
+--- !u!114 &171366539
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 171366535}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.GraphicRaycaster
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1 &304143678
 GameObject:
   m_ObjectHideFlags: 0
@@ -399,6 +418,7 @@ GameObject:
   - component: {fileID: 304143679}
   - component: {fileID: 304143681}
   - component: {fileID: 304143680}
+  - component: {fileID: 304143682}
   m_Layer: 0
   m_Name: PlayerHandCardsContainer
   m_TagString: Untagged
@@ -461,7 +481,7 @@ Canvas:
   m_Enabled: 1
   serializedVersion: 3
   m_RenderMode: 2
-  m_Camera: {fileID: 0}
+  m_Camera: {fileID: 1341423932}
   m_PlaneDistance: 100
   m_PixelPerfect: 0
   m_ReceivesEvents: 1
@@ -474,6 +494,23 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
+--- !u!114 &304143682
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 304143678}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.GraphicRaycaster
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1 &306659652
 GameObject:
   m_ObjectHideFlags: 0
@@ -2668,6 +2705,7 @@ GameObject:
   - component: {fileID: 1695750007}
   - component: {fileID: 1695750009}
   - component: {fileID: 1695750008}
+  - component: {fileID: 1695750010}
   m_Layer: 0
   m_Name: DeckAndPileContainer
   m_TagString: Untagged
@@ -2732,7 +2770,7 @@ Canvas:
   m_Enabled: 1
   serializedVersion: 3
   m_RenderMode: 2
-  m_Camera: {fileID: 0}
+  m_Camera: {fileID: 1341423932}
   m_PlaneDistance: 100
   m_PixelPerfect: 0
   m_ReceivesEvents: 1
@@ -2745,6 +2783,23 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
+--- !u!114 &1695750010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1695750006}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.GraphicRaycaster
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1 &1785266304
 GameObject:
   m_ObjectHideFlags: 0
@@ -2995,6 +3050,7 @@ MonoBehaviour:
   handSize: 0
   openCards: 0
   coveredCards: 0
+  isPlayer: 1
   cardPrefab: {fileID: 4865737575893354653, guid: 91d606a51ad427c4a9e10409d938623c, type: 3}
   tableCards:
   - {fileID: 1312678628}
