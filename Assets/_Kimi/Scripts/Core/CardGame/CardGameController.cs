@@ -5,9 +5,9 @@ using _Kimi.Scripts.Core.Utils;
 using _Kimi.Scripts.Gameplay.CardGame;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.UI;
 
 // TODO - implement CPU exchange behavior
+// TODO - implement end of game
 
 namespace _Kimi.Scripts.Core.CardGame
 {
@@ -18,14 +18,13 @@ namespace _Kimi.Scripts.Core.CardGame
         [SerializeField] private PlayerHandController playerHandController;
         [SerializeField] private CpuHandController cpuHandController;
         [SerializeField] private DeckPileController deckAndPileController;
-        [SerializeField] private Button newGameButton;
-        [SerializeField] private Button quitToMenuButton;
-        [SerializeField] private Text gameResultText;
 
         private void Awake()
         {
             this.playerHandController.OnCardClicked += HandleCardClick;
             this.deckAndPileController.OnPileClicked += HandlePileClick;
+            
+            this.StartGame();
         }
 
         public void QuitToMainMenu()
@@ -35,10 +34,6 @@ namespace _Kimi.Scripts.Core.CardGame
 
         public void StartGame()
         {
-            this.newGameButton.gameObject.SetActive(false);
-            this.quitToMenuButton.gameObject.SetActive(false);
-            this.gameResultText.gameObject.SetActive(false);
-
             _deck = GenerateShuffledDeck();
 
             deckAndPileController.ShowDeck(_deck);
@@ -165,7 +160,8 @@ namespace _Kimi.Scripts.Core.CardGame
 
                         if (this._deck.Count == 0 && this.playerHandController.handSize == 0 && this.playerHandController.coveredCards == 0)
                         {
-                            this.ClearTableAndShowButtons(true);
+                            this.ClearTable();
+                            // TODO - implement player win scenario, maybe event?
                             break;
                         }
 
@@ -185,7 +181,8 @@ namespace _Kimi.Scripts.Core.CardGame
 
                         if (this._deck.Count == 0 && this.cpuHandController.handSize == 0 && this.cpuHandController.coveredCards == 0)
                         {
-                            this.ClearTableAndShowButtons(false);
+                            this.ClearTable();
+                            // TODO - implement player loss scenario, maybe event?
                             break;
                         }
 
@@ -195,16 +192,11 @@ namespace _Kimi.Scripts.Core.CardGame
             }
         }
 
-        private void ClearTableAndShowButtons(bool playerWon)
+        private void ClearTable()
         {
             this.playerHandController.FlushAll();
             this.cpuHandController.FlushAll();
             this.deckAndPileController.FlushAll();
-
-            this.gameResultText.text = playerWon ? "Congratulations! You win!" : "CPU wins.\nBetter luck next time!";
-            this.gameResultText.gameObject.SetActive(true);
-            this.newGameButton.gameObject.SetActive(true);
-            this.quitToMenuButton.gameObject.SetActive(true);
         }
 
         private void CheckAndFlushPile()
