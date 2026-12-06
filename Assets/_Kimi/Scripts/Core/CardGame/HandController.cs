@@ -13,7 +13,7 @@ namespace _Kimi.Scripts.Core.CardGame
         public int openCards;
         public int coveredCards;
         public readonly List<CardData> selected = new();
-        protected bool isPlayer;
+        [SerializeField] private bool isPlayer;
         [SerializeField] protected GameObject cardPrefab;
         [SerializeField] protected GameObject[] tableCards = new GameObject[3];
         [SerializeField] protected GameObject handContainer;
@@ -155,7 +155,7 @@ namespace _Kimi.Scripts.Core.CardGame
 
         private void AddTo(GameObject container, FieldType field, CardData card)
         {
-            var cardObject = Instantiate(cardPrefab, container.transform.position, Quaternion.identity, container.transform);
+            var cardObject = Instantiate(cardPrefab, container.transform.position, container.transform.rotation, container.transform);
             var cardView = cardObject.GetComponent<CardView>();
 
             cardView.SetSprite(
