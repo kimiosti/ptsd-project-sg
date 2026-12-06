@@ -6,11 +6,6 @@ namespace _Kimi.Scripts.Core.CardGame
 {
     public class PlayerHandController: HandController
     {
-        public void Awake()
-        {
-            this.isPlayer = true;
-        }
-
         public override void SwapCards(CardData tableCard, CardData handCard)
         {
             this.selected.Clear();

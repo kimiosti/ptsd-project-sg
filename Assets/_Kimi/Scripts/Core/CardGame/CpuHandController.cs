@@ -6,11 +6,6 @@ namespace _Kimi.Scripts.Core.CardGame
 {
     public class CpuHandController: HandController
     {
-        public void Awake()
-        {
-            this.isPlayer = false;
-        }
-
         public void SelectCards(CardData topOfPile)
         {
             if (this.handSize > 0)
