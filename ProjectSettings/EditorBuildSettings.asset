@@ -6,20 +6,8 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/_Kimi/MainMenuScene.unity
-    guid: 650e898c659ed6040a083be958e98a49
-  - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 99c9720ab356a0642a771bea13969a05
-  - enabled: 1
-    path: Assets/_Amanda/BlockOutScene.unity
-    guid: a241ad709a688c74f8a1fc888ec7caf1
-  - enabled: 1
     path: Assets/MAINscene.unity
     guid: 8fd68afdcce2d2b42bee33e6ba4d05f9
-  - enabled: 1
-    path: Assets/_Kimi/CardGameScene.unity
-    guid: 8bb20f52f87f26e44a86cc444f22ab0f
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
