@@ -3,7 +3,17 @@ guid: b527e89e31aa81744a59498aaa40d217
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Fridge
+    second: {fileID: 2100000, guid: ad833f72134723e4e80cf1af9dce53c6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Handles_Sink
+    second: {fileID: 2100000, guid: c39b8ae129d3067408e76ac12fbaa537, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

@@ -3,7 +3,17 @@ guid: b2241e7de8f6e0f4b96d72d567d1df86
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Handles_Sink
+    second: {fileID: 2100000, guid: c39b8ae129d3067408e76ac12fbaa537, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LowerCabinets
+    second: {fileID: 2100000, guid: 9d9613ed361c3474a9f5a99ac41bee49, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
