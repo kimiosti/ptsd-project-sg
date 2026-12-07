@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1433379695799873718
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4182756284562567846}
+  - component: {fileID: 5453607895879643071}
+  m_Layer: 0
+  m_Name: CompanionCharacter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4182756284562567846
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1433379695799873718}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5453607895879643071
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1433379695799873718}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25fb867d2049d41f597aefdd6b19f598, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  nameText: Companion
+  nameColor: {r: 1, g: 1, b: 1, a: 1}
+  soundEffect: {fileID: 0}
+  portraits:
+  - {fileID: 21300000, guid: 450e363180b7f1d43b9a4626a71b1726, type: 3}
+  - {fileID: 21300000, guid: a7b01b8f49872cd4f97ea19ad94880d9, type: 3}
+  - {fileID: 21300000, guid: 5b970036abd6d51438c299cb1b042241, type: 3}
+  - {fileID: 21300000, guid: 5b970036abd6d51438c299cb1b042241, type: 3}
+  - {fileID: 21300000, guid: 299cc21005411ad4cbeabc9affe22e02, type: 3}
+  - {fileID: 21300000, guid: d44845f58993584438e6b949260b0c45, type: 3}
+  - {fileID: 21300000, guid: 516574ae779c59548a80dcfae2d56ecc, type: 3}
+  - {fileID: 21300000, guid: 5e590143f43a5914487b7a37e951b27a, type: 3}
+  - {fileID: 21300000, guid: a566942c5e45fd041885a874d4e44e30, type: 3}
+  - {fileID: 21300000, guid: 1dee8bee0dc4a674db52cb370ed338d5, type: 3}
+  - {fileID: 21300000, guid: 802bd9a7906192e4dbdc5ddb90d34613, type: 3}
+  - {fileID: 21300000, guid: d81ea2b485e691a44bef433509de564b, type: 3}
+  - {fileID: 21300000, guid: 57344d8512a1b29498f9dee2614fc57c, type: 3}
+  - {fileID: 21300000, guid: 6164d72bb7e6c8246a5b87b3a446e91b, type: 3}
+  - {fileID: 21300000, guid: e2c53abe098a79148ad458f7c1f4ba22, type: 3}
+  - {fileID: 21300000, guid: ede0323ee13ae354690a2f7782c3557d, type: 3}
+  - {fileID: 21300000, guid: 6ee58400236c1744eb7b65d94dc36107, type: 3}
+  - {fileID: 21300000, guid: 33304897856983f4da077d75d2287304, type: 3}
+  - {fileID: 21300000, guid: 45dcbc86cf602e84aa108076c8fca77e, type: 3}
+  - {fileID: 21300000, guid: 9ef471981c29114438650ba2cefa1c0f, type: 3}
+  - {fileID: 21300000, guid: 7cd16ecd9b2335546911ab2abf6ea5ae, type: 3}
+  - {fileID: 21300000, guid: 0f6462bcd459aca4d94b6c02a5046a5e, type: 3}
+  - {fileID: 21300000, guid: d8286944cd8301044a249e2320134058, type: 3}
+  - {fileID: 21300000, guid: aa1a743131a75b84a98d0e8b27284383, type: 3}
+  portraitsFace: 0
+  setSayDialog: {fileID: 0}
+  description: 
+  effectAudioSource: {fileID: 0}
+  voiceAudioSource: {fileID: 0}
