@@ -16,6 +16,7 @@ namespace _Kimi.Scripts.UI.CardGame
         {
             canGroup = GetComponent<CanvasGroup>();
             image = GetComponent<Image>();
+            image.alphaHitTestMinimumThreshold = 0.4f;
             button = GetComponent<Button>();
         }
 

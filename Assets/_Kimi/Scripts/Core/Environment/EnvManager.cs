@@ -17,6 +17,7 @@ namespace _Kimi.Scripts.Core.Environment
         private void Awake()
         {
             this._companionImage = this.companion.GetComponent<Image>();
+            this._companionImage.alphaHitTestMinimumThreshold = 0.4f;
             this._companionButton = this.companion.GetComponent<Button>();
         }
 
