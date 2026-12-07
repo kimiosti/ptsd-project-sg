@@ -7,7 +7,7 @@ namespace _Kimi.Scripts.Core.Timer
     public static class LockHandler
     {
         private const string ReferenceFileName = "lock_time.txt";
-        private static readonly TimeSpan LockDuration = new TimeSpan(0, 3, 0); // TODO - modify to fix right time suspension amount
+        private static readonly TimeSpan LockDuration = new TimeSpan(0, 1, 0); // TODO - modify to fix right time suspension amount
 
         public static void SetLockTime()
         {
