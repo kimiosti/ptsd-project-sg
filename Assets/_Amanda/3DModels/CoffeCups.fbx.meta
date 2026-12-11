@@ -1,9 +1,14 @@
 fileFormatVersion: 2
-guid: 483491bc1356fb948b88b9b82d9d6b58
+guid: c379e7be52d97f34ebbe0fca3f1c179d
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: DishesEtc
+    second: {fileID: 2100000, guid: bc856a33ad3d22a42ab95ba691213625, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
