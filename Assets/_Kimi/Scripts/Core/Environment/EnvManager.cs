@@ -25,7 +25,7 @@ namespace _Kimi.Scripts.Core.Environment
             if (!_isCompanionThere && !LockHandler.IsGameLocked())
             {
                 this._isCompanionThere = true;
-                this.cardGameDialogueFlowchart.ExecuteBlock("Welcome");
+                this.cardGameDialogueFlowchart.SendFungusMessage("StartWelcome");
             }
         }
 
@@ -38,7 +38,7 @@ namespace _Kimi.Scripts.Core.Environment
         private void OnCompanionClicked()
         {
             LockHandler.SetLockTime();
-            this.cardGameDialogueFlowchart.ExecuteBlock("StartCards");
+            this.cardGameDialogueFlowchart.SendFungusMessage("StartCards");
             this._companionButton.onClick.RemoveAllListeners();
         }
 
