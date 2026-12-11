@@ -2221,6 +2221,8 @@ GameObject:
   - component: {fileID: 1535158299}
   - component: {fileID: 1535158301}
   - component: {fileID: 1535158300}
+  - component: {fileID: 1535158302}
+  - component: {fileID: 1535158303}
   m_Layer: 0
   m_Name: CardGameDialogue
   m_TagString: Untagged
@@ -2241,7 +2243,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 1
-  scrollPos: {x: 98.975006, y: 74}
+  scrollPos: {x: 290.055, y: 193}
   variablesScrollPos: {x: 0, y: 0}
   variablesExpanded: 1
   blockViewHeight: 400
@@ -2253,9 +2255,8 @@ MonoBehaviour:
     width: 1114
     height: 859
   selectedBlocks:
-  - {fileID: 1535158286}
-  selectedCommands:
-  - {fileID: 1535158299}
+  - {fileID: 1535158294}
+  selectedCommands: []
   variables: []
   description: Introduction to the companion, happening whenever he becomes available
     again.
@@ -2373,7 +2374,7 @@ MonoBehaviour:
   itemId: 6
   blockName: StartCards
   description: Begins the card game
-  eventHandler: {fileID: 0}
+  eventHandler: {fileID: 1535158302}
   commandList:
   - {fileID: 1535158287}
   - {fileID: 1535158298}
@@ -2448,7 +2449,7 @@ MonoBehaviour:
   storyText: Wanna play some cards?
   description: 
   character: {fileID: 0}
-  portrait: {fileID: 21300000, guid: d81ea2b485e691a44bef433509de564b, type: 3}
+  portrait: {fileID: 0}
   voiceOverClip: {fileID: 0}
   showAlways: 1
   showCount: 1
@@ -2526,7 +2527,7 @@ MonoBehaviour:
   itemId: 0
   blockName: Welcome
   description: Welcome message by the companion
-  eventHandler: {fileID: 0}
+  eventHandler: {fileID: 1535158303}
   commandList:
   - {fileID: 1535158292}
   - {fileID: 1535158301}
@@ -2698,6 +2699,36 @@ MonoBehaviour:
   move: 0
   shiftIntoPlace: 0
   waitUntilFinished: 0
+--- !u!114 &1535158302
+MonoBehaviour:
+  m_ObjectHideFlags: 2
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1535158283}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d7d417659cd54a6787f70f763950c34, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Fungus::Fungus.MessageReceived
+  parentBlock: {fileID: 1535158288}
+  suppressBlockAutoSelect: 0
+  message: StartCards
+--- !u!114 &1535158303
+MonoBehaviour:
+  m_ObjectHideFlags: 2
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1535158283}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d7d417659cd54a6787f70f763950c34, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Fungus::Fungus.MessageReceived
+  parentBlock: {fileID: 1535158294}
+  suppressBlockAutoSelect: 0
+  message: StartWelcome
 --- !u!1 &1542000688
 GameObject:
   m_ObjectHideFlags: 0
