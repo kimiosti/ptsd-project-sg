@@ -5,8 +5,6 @@ using _Kimi.Scripts.Core.Utils;
 using _Kimi.Scripts.Gameplay.CardGame;
 using UnityEngine;
 
-// TODO - implement CPU exchange behavior
-
 namespace _Kimi.Scripts.Core.CardGame
 {
     public class CardGameController: MonoBehaviour
@@ -139,7 +137,6 @@ namespace _Kimi.Scripts.Core.CardGame
             switch (this._gameState)
             {
                 case GameState.Exchange:
-                    // TODO - implement CPU exchange behaviour
                     this._gameState = GameState.Play;
                     break;
 
@@ -159,6 +156,7 @@ namespace _Kimi.Scripts.Core.CardGame
 
                         if (this._deck.Count == 0 && this.playerHandController.handSize == 0 && this.playerHandController.coveredCards == 0)
                         {
+                            this.ClearTable();
                             this.OnGameEnd?.Invoke(true);
                             break;
                         }
@@ -179,6 +177,7 @@ namespace _Kimi.Scripts.Core.CardGame
 
                         if (this._deck.Count == 0 && this.cpuHandController.handSize == 0 && this.cpuHandController.coveredCards == 0)
                         {
+                            this.ClearTable();
                             this.OnGameEnd?.Invoke(false);
                             break;
                         }
