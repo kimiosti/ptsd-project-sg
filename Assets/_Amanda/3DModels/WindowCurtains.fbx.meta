@@ -3,27 +3,7 @@ guid: 2caf9b1efc46f3444bbf2a4491490737
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects:
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: Curtains
-    second: {fileID: 2100000, guid: bd4c428971e8c7b448670028aa9de495, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: UpperCabinets
-    second: {fileID: 2100000, guid: ff2a2e43d2434634cbb491571383806f, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: WindowCurtains
-    second: {fileID: 2100000, guid: a600a2540c9303f478f27dd5e610349a, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: WindowCurtains.001
-    second: {fileID: 2100000, guid: d2b8306114245084ea48ab5a3793ddab, type: 2}
+  externalObjects: {}
   materials:
     materialImportMode: 2
     materialName: 0
