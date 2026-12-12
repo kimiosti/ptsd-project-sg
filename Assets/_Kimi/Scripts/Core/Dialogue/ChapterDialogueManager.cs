@@ -1,20 +1,21 @@
 using System.Collections.Generic;
-using System.IO;
 using UnityEngine;
 
 namespace _Kimi.Scripts.Core.Dialogue
 {
     public class ChapterDialogueManager
     {
-        private readonly string ResourceFolder = Application.dataPath + "/Resources/Dialogues/";
+        private readonly string ResourceFolder = "Dialogues/";
         private List<string> lines;
 
         public int LoadChapter(int chapterNumber)
         {
-            if (File.Exists(ResourceFolder + chapterNumber + "/dialogue"))
+            var asset = Resources.Load<TextAsset>(ResourceFolder + chapterNumber + "/dialogue");
+
+            if (asset != null)
             {
                 this.lines = new List<string>(
-                    File.ReadAllLines(ResourceFolder + chapterNumber + "/dialogue")
+                    asset.text.Split("\n")
                 );
                 return 0;
             } else return 1;
