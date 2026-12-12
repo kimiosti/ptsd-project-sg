@@ -9,11 +9,15 @@ namespace _Kimi.Scripts.Core.Dialogue
         private readonly string ResourceFolder = Application.dataPath + "/Resources/Dialogues/";
         private List<string> lines;
 
-        public void LoadChapter(int chapterNumber)
+        public int LoadChapter(int chapterNumber)
         {
-            this.lines = new List<string>(
-                File.ReadAllLines(ResourceFolder + chapterNumber + "/dialogue")
-            );
+            if (File.Exists(ResourceFolder + chapterNumber + "/dialogue"))
+            {
+                this.lines = new List<string>(
+                    File.ReadAllLines(ResourceFolder + chapterNumber + "/dialogue")
+                );
+                return 0;
+            } else return 1;
         }
 
         public string GetNextLine()
