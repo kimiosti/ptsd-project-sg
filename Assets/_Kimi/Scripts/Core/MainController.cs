@@ -17,6 +17,7 @@ namespace _Kimi.Scripts.Core
         private Button _companionButton;
         private ChapterDialogueManager _dialogueManager = new();
         private int _chapterNumber;
+        private bool _isDeckStillFull;
         private bool _forceLocked;
         [SerializeField] private Flowchart dialogue;
         [SerializeField] private CardGameController cardGameController;
@@ -69,15 +70,8 @@ namespace _Kimi.Scripts.Core
         private void Awake()
         {
             this._companionButton = this.companionContainer.GetComponent<Button>();
+            this.cardGameController.OnPlayerMove += this.OnPlayerDurakMove;
             this.cardGameController.OnGameEnd += this.OnDurakGameOver;
-            this._chapterNumber = ChapterSaveHandler.GetCurrentChapter();
-            var returnCode = this._dialogueManager.LoadChapter(this._chapterNumber);
-
-            if (returnCode != 0)
-            {
-                this._forceLocked = true;
-                this.dialogue.SendFungusMessage("MissingChapterDisclaimer");
-            }
         }
 
         private void Update()
@@ -113,6 +107,42 @@ namespace _Kimi.Scripts.Core
             }
         }
 
+        private void OnPlayerDurakMove(int deckSize, bool wasPileFlushed, bool wasMoveInadmissible, bool didCpuDraw)
+        {
+            this.dialogue.SendFungusMessage("CardMoveInterlude");
+            if (wasPileFlushed)
+            {
+                this.dialogue.SendFungusMessage("OnPlayerFlushPile");
+            } else if (wasMoveInadmissible)
+            {
+                this.dialogue.SendFungusMessage("OnPlayerInadmissibleMove");
+            } else if (didCpuDraw)
+            {
+                this.dialogue.SendFungusMessage("OnCpuDraw");
+            } else if (this._isDeckStillFull && deckSize <= 26)
+            {
+                this._isDeckStillFull = false;
+                var line = this._dialogueManager.GetNextLine();
+
+                if (line != "")
+                {
+                    this.dialogue.SetStringVariable("NextLine", line);
+                    this.dialogue.SendFungusMessage("SayNextLineCardsApprehensive");
+                }
+            } else if (!this._isDeckStillFull && deckSize == 0)
+            {
+                var line = this._dialogueManager.GetNextLine();
+
+                if (line != "")
+                {
+                    this.dialogue.SetStringVariable("NextLine", line);
+                    this.dialogue.SendFungusMessage("SayNextLineCardsApprehensive");
+                }
+            }
+
+            this.cardGameController.PerformCpuMove();
+        }
+
         private void StateTransition(GameState state)
         {
             while (true)
@@ -136,6 +166,7 @@ namespace _Kimi.Scripts.Core
                         break;
                     case GameState.Durak:
                         this.cardGameController.StartGame();
+                        this._isDeckStillFull = true;
                         break;
                     case GameState.Solitaire:
                         this.dialogue.SendFungusMessage("MissingSolitaireDisclaimer");
