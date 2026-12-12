@@ -97,6 +97,11 @@ namespace _Kimi.Scripts.Core.CardGame
             this.TopOfPile = null;
         }
 
+        public int GetDeckSize()
+        {
+            return this._deck.Count;
+        }
+
         private void AddCard(GameObject containerObj, Dictionary<CardView, CardData> container, CardData card, Sprite sprite, bool clickable)
         {
             var cardObj = Instantiate(cardPrefab, containerObj.transform.position, containerObj.transform.rotation, containerObj.transform);
