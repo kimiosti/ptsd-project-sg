@@ -7,6 +7,8 @@ using Fungus;
 using UnityEngine;
 using UnityEngine.UI;
 
+// TODO - implement solitaire logic
+
 namespace _Kimi.Scripts.Core
 {
     public class MainController: MonoBehaviour
@@ -58,6 +60,11 @@ namespace _Kimi.Scripts.Core
             this.StateTransition(GameState.Waiting);
         }
 
+        public void ShowPlaceholderDeck()
+        {
+            this.placeholderDeck.SetActive(true);
+        }
+
         private void Awake()
         {
             this._chapterNumber = ChapterSaveHandler.GetCurrentChapter();
@@ -103,13 +110,13 @@ namespace _Kimi.Scripts.Core
                 switch (state)
                 {
                     case GameState.Welcome:
-                        dialogue.SendFungusMessage("WelcomeChapter" + this._chapterNumber);
+                        this.dialogue.SendFungusMessage("WelcomeChapter" + this._chapterNumber);
                         break;
                     case GameState.Waiting:
-                        this.placeholderDeck.SetActive(true);
+                        this.dialogue.SendFungusMessage("WaitingForCompanion");
                         break;
                     case GameState.CompanionWaiting:
-                        this.placeholderDeck.SetActive(true);
+                        this.ShowPlaceholderDeck();
                         this._companionButton.onClick.AddListener(this.OnCompanionClicked);
                         break;
                     case GameState.Durak:
