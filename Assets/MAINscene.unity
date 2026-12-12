@@ -2623,6 +2623,16 @@ GameObject:
   - component: {fileID: 1535158361}
   - component: {fileID: 1535158363}
   - component: {fileID: 1535158364}
+  - component: {fileID: 1535158365}
+  - component: {fileID: 1535158374}
+  - component: {fileID: 1535158373}
+  - component: {fileID: 1535158372}
+  - component: {fileID: 1535158371}
+  - component: {fileID: 1535158370}
+  - component: {fileID: 1535158369}
+  - component: {fileID: 1535158368}
+  - component: {fileID: 1535158367}
+  - component: {fileID: 1535158366}
   m_Layer: 0
   m_Name: CoreDialogue
   m_TagString: Untagged
@@ -2643,11 +2653,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 1
-  scrollPos: {x: 189.11836, y: 355.74957}
+  scrollPos: {x: 251.20044, y: 311.26047}
   variablesScrollPos: {x: 0, y: 0}
   variablesExpanded: 1
   blockViewHeight: 400
-  zoom: 0.72999996
+  zoom: 0.85000014
   scrollViewRect:
     serializedVersion: 2
     x: -343
@@ -2655,9 +2665,8 @@ MonoBehaviour:
     width: 1114
     height: 859
   selectedBlocks:
-  - {fileID: 1535158305}
-  selectedCommands:
-  - {fileID: 1535158307}
+  - {fileID: 1535158360}
+  selectedCommands: []
   variables:
   - {fileID: 1535158359}
   description: Handler for the game's core dialogues
@@ -2992,7 +3001,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Fungus::Fungus.MessageReceived
   parentBlock: {fileID: 1535158305}
   suppressBlockAutoSelect: 0
-  message: Welcome0
+  message: WelcomeChapter0
 --- !u!114 &1535158307
 MonoBehaviour:
   m_ObjectHideFlags: 2
@@ -3795,12 +3804,12 @@ MonoBehaviour:
     serializedVersion: 2
     x: 240.025
     y: -91
-    width: 168.98999
+    width: 175.15
     height: 40
   tint: {r: 1, g: 1, b: 1, a: 1}
   useCustomTint: 0
   itemId: 25
-  blockName: AskCardRukesClarity
+  blockName: AskDurakRukesClarity
   description: Safety net for the player if they don't know the rules of Durak
   eventHandler: {fileID: 1535158356}
   commandList:
@@ -4235,7 +4244,7 @@ MonoBehaviour:
   messageTarget: 0
   _message:
     stringRef: {fileID: 0}
-    stringVal: AskRulesClarity
+    stringVal: AskDurakRulesClarity
   messageOLD: 
 --- !u!114 &1535158356
 MonoBehaviour:
@@ -4251,7 +4260,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Fungus::Fungus.MessageReceived
   parentBlock: {fileID: 1535158337}
   suppressBlockAutoSelect: 0
-  message: AskRulesClarity
+  message: AskDurakRulesClarity
 --- !u!114 &1535158357
 MonoBehaviour:
   m_ObjectHideFlags: 2
@@ -4442,6 +4451,257 @@ MonoBehaviour:
   targetObject: {fileID: 1729591709}
   methodName: ShowCoffeePots
   delay: 0
+--- !u!114 &1535158365
+MonoBehaviour:
+  m_ObjectHideFlags: 2
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1535158283}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d3d73aef2cfc4f51abf34ac00241f60, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Fungus::Fungus.Block
+  nodeRect:
+    serializedVersion: 2
+    x: 201.29257
+    y: -209.17421
+    width: 150.42
+    height: 40
+  tint: {r: 1, g: 1, b: 1, a: 1}
+  useCustomTint: 0
+  itemId: 71
+  blockName: FarewellChapter0
+  description: Farewell dialogue for chapter 0
+  eventHandler: {fileID: 1535158374}
+  commandList:
+  - {fileID: 1535158373}
+  - {fileID: 1535158372}
+  - {fileID: 1535158371}
+  - {fileID: 1535158370}
+  - {fileID: 1535158369}
+  - {fileID: 1535158367}
+  - {fileID: 1535158368}
+  - {fileID: 1535158366}
+  suppressAllAutoSelections: 0
+--- !u!114 &1535158366
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1535158283}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17a200dbd67304446a3019434503338a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Fungus::Fungus.CallMethod
+  itemId: 79
+  indentLevel: 0
+  targetObject: {fileID: 1729591709}
+  methodName: OnCompanionLeft
+  delay: 0
+--- !u!114 &1535158367
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1535158283}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17a200dbd67304446a3019434503338a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Fungus::Fungus.CallMethod
+  itemId: 78
+  indentLevel: 0
+  targetObject: {fileID: 1729591709}
+  methodName: HideCoffeePots
+  delay: 0
+--- !u!114 &1535158368
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1535158283}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ac5ce55bc698fa4290939ef6e426501, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Fungus::Fungus.Portrait
+  itemId: 77
+  indentLevel: 0
+  display: 2
+  stage: {fileID: 1668100805}
+  character: {fileID: 2033821994}
+  replacedCharacter: {fileID: 0}
+  portrait: {fileID: 0}
+  offset: 0
+  fromPosition: {fileID: 0}
+  toPosition: {fileID: 0}
+  facing: 0
+  useDefaultSettings: 1
+  fadeDuration: 0.5
+  moveDuration: 1
+  shiftOffset: {x: 0, y: 0}
+  move: 0
+  shiftIntoPlace: 0
+  waitUntilFinished: 1
+--- !u!114 &1535158369
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1535158283}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec422cd568a9c4a31ad7c36d0572b9da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Fungus::Fungus.Say
+  itemId: 76
+  indentLevel: 0
+  storyText: Same time tomorrow? Coffee and cards?
+  description: 
+  character: {fileID: 2033821994}
+  portrait: {fileID: 0}
+  voiceOverClip: {fileID: 0}
+  showAlways: 1
+  showCount: 1
+  extendPrevious: 0
+  fadeWhenDone: 1
+  waitForClick: 1
+  stopVoiceover: 1
+  waitForVO: 0
+  setSayDialog: {fileID: 0}
+--- !u!114 &1535158370
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1535158283}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec422cd568a9c4a31ad7c36d0572b9da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Fungus::Fungus.Say
+  itemId: 75
+  indentLevel: 0
+  storyText: To see a friendly face and think of something else for a bit
+  description: 
+  character: {fileID: 2033821994}
+  portrait: {fileID: 0}
+  voiceOverClip: {fileID: 0}
+  showAlways: 1
+  showCount: 1
+  extendPrevious: 0
+  fadeWhenDone: 1
+  waitForClick: 1
+  stopVoiceover: 1
+  waitForVO: 0
+  setSayDialog: {fileID: 0}
+--- !u!114 &1535158371
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1535158283}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec422cd568a9c4a31ad7c36d0572b9da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Fungus::Fungus.Say
+  itemId: 74
+  indentLevel: 0
+  storyText: But it was really nice to hang out
+  description: 
+  character: {fileID: 2033821994}
+  portrait: {fileID: 0}
+  voiceOverClip: {fileID: 0}
+  showAlways: 1
+  showCount: 1
+  extendPrevious: 0
+  fadeWhenDone: 1
+  waitForClick: 1
+  stopVoiceover: 1
+  waitForVO: 0
+  setSayDialog: {fileID: 0}
+--- !u!114 &1535158372
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1535158283}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec422cd568a9c4a31ad7c36d0572b9da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Fungus::Fungus.Say
+  itemId: 73
+  indentLevel: 0
+  storyText: Well, I think I have to go now...
+  description: 
+  character: {fileID: 2033821994}
+  portrait: {fileID: 0}
+  voiceOverClip: {fileID: 0}
+  showAlways: 1
+  showCount: 1
+  extendPrevious: 0
+  fadeWhenDone: 1
+  waitForClick: 1
+  stopVoiceover: 1
+  waitForVO: 0
+  setSayDialog: {fileID: 0}
+--- !u!114 &1535158373
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1535158283}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ac5ce55bc698fa4290939ef6e426501, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Fungus::Fungus.Portrait
+  itemId: 72
+  indentLevel: 0
+  display: 1
+  stage: {fileID: 1668100805}
+  character: {fileID: 2033821994}
+  replacedCharacter: {fileID: 0}
+  portrait: {fileID: 21300000, guid: d81ea2b485e691a44bef433509de564b, type: 3}
+  offset: 0
+  fromPosition: {fileID: 0}
+  toPosition: {fileID: 0}
+  facing: 0
+  useDefaultSettings: 1
+  fadeDuration: 0.5
+  moveDuration: 1
+  shiftOffset: {x: 0, y: 0}
+  move: 0
+  shiftIntoPlace: 0
+  waitUntilFinished: 0
+--- !u!114 &1535158374
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1535158283}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d7d417659cd54a6787f70f763950c34, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Fungus::Fungus.MessageReceived
+  parentBlock: {fileID: 1535158365}
+  suppressBlockAutoSelect: 0
+  message: FarewellChapter0
 --- !u!1 &1542000688
 GameObject:
   m_ObjectHideFlags: 0
