@@ -51,6 +51,13 @@ namespace _Kimi.Scripts.Core
             this.coffeePots.SetActive(false);
         }
 
+        public void OnCompanionLeft()
+        {
+            ChapterSaveHandler.SaveChapterComplete();
+            LockHandler.SetLockTime();
+            this.StateTransition(GameState.Waiting);
+        }
+
         private void Awake()
         {
             this._chapterNumber = ChapterSaveHandler.GetCurrentChapter();
@@ -96,14 +103,12 @@ namespace _Kimi.Scripts.Core
                 switch (state)
                 {
                     case GameState.Welcome:
-                        dialogue.SendFungusMessage("Welcome" + this._chapterNumber);
+                        dialogue.SendFungusMessage("WelcomeChapter" + this._chapterNumber);
                         break;
                     case GameState.Waiting:
-                        // TODO - show the deck for the solitaire, and set up the listener
                         this.placeholderDeck.SetActive(true);
                         break;
                     case GameState.CompanionWaiting:
-                        // TODO - show the deck to start Durak game, and set up companion listener to start chatting without game
                         this.placeholderDeck.SetActive(true);
                         this._companionButton.onClick.AddListener(this.OnCompanionClicked);
                         break;
@@ -114,13 +119,8 @@ namespace _Kimi.Scripts.Core
                         // TODO - launch solitaire game
                         break;
                     case GameState.Farewell:
-                        // TODO - save, launch farewell dialogue, and reset to waiting state
-                        //ChapterSaveHandler.SaveChapterComplete();
-                        //this.dialogue.SendFungusMessage("Farewell" + this._chapterNumber);
-                        //LockHandler.SetLockTime();
-                        //state = GameState.Waiting;
-                        //continue;
-                        break; // TODO - remove
+                        this.dialogue.SendFungusMessage("FarewellChapter" + this._chapterNumber);
+                        break;
                     default:
                         throw new ArgumentOutOfRangeException(nameof(state), state, null);
                 }
