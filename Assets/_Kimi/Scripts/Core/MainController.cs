@@ -17,6 +17,7 @@ namespace _Kimi.Scripts.Core
         private Button _companionButton;
         private ChapterDialogueManager _dialogueManager = new();
         private int _chapterNumber;
+        private bool _forceLocked;
         [SerializeField] private Flowchart dialogue;
         [SerializeField] private CardGameController cardGameController;
         [SerializeField] private GameObject companionContainer;
@@ -39,7 +40,7 @@ namespace _Kimi.Scripts.Core
                 this.dialogue.SendFungusMessage("StartCardsAfterRefusal");
             else if (this._gameState == GameState.Waiting)
             {
-                // Trigger dialogue and send to Solitaire game state
+                this.StateTransition(GameState.Solitaire);
             }
         }
 
@@ -67,17 +68,31 @@ namespace _Kimi.Scripts.Core
 
         private void Awake()
         {
-            this._chapterNumber = ChapterSaveHandler.GetCurrentChapter();
-            this._dialogueManager.LoadChapter(this._chapterNumber);
             this._companionButton = this.companionContainer.GetComponent<Button>();
             this.cardGameController.OnGameEnd += this.OnDurakGameOver;
+            this._chapterNumber = ChapterSaveHandler.GetCurrentChapter();
+            var returnCode = this._dialogueManager.LoadChapter(this._chapterNumber);
+
+            if (returnCode != 0)
+            {
+                this._forceLocked = true;
+                this.dialogue.SendFungusMessage("MissingChapterDisclaimer");
+            }
         }
 
         private void Update()
         {
-            if (this._gameState == GameState.Waiting && !LockHandler.IsGameLocked())
+            if (!this._forceLocked && this._gameState == GameState.Waiting && !LockHandler.IsGameLocked())
             {
-                this.StateTransition(GameState.Welcome);
+                this._chapterNumber = ChapterSaveHandler.GetCurrentChapter();
+                var returnCode = this._dialogueManager.LoadChapter(this._chapterNumber);
+
+                if (returnCode == 0) this.StateTransition(GameState.Welcome);
+                else
+                {
+                    this._forceLocked = true;
+                    this.dialogue.SendFungusMessage("MissingChapterDisclaimer");
+                }
             }
         }
 
@@ -123,7 +138,9 @@ namespace _Kimi.Scripts.Core
                         this.cardGameController.StartGame();
                         break;
                     case GameState.Solitaire:
-                        // TODO - launch solitaire game
+                        this.dialogue.SendFungusMessage("MissingSolitaireDisclaimer");
+                        this.ShowPlaceholderDeck(); // TODO - remove on solitaire implemented
+                        this._gameState = GameState.Waiting; // TODO - remove on solitaire implemented
                         break;
                     case GameState.Farewell:
                         this.dialogue.SendFungusMessage("FarewellChapter" + this._chapterNumber);
