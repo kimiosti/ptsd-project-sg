@@ -119,6 +119,254 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &9139188
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 9139189}
+  - component: {fileID: 9139192}
+  - component: {fileID: 9139191}
+  - component: {fileID: 9139190}
+  m_Layer: 0
+  m_Name: PlaceholderDeckContainer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &9139189
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9139188}
+  m_LocalRotation: {x: 0.5, y: 0.5, z: -0.5, w: 0.5}
+  m_LocalPosition: {x: 0, y: 0, z: 0.004}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 341767822}
+  m_Father: {fileID: 1122209653}
+  m_LocalEulerAnglesHint: {x: 90, y: 90, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0.2985, y: 1.313}
+  m_SizeDelta: {x: 1, y: 0.3}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &9139190
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9139188}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.GraphicRaycaster
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+--- !u!114 &9139191
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9139188}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30649d3a9faa99c48a7b1166b86bf2a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.HorizontalLayoutGroup
+  m_Padding:
+    m_Left: 0
+    m_Right: 0
+    m_Top: 0
+    m_Bottom: 0
+  m_ChildAlignment: 4
+  m_Spacing: 0.06
+  m_ChildForceExpandWidth: 0
+  m_ChildForceExpandHeight: 0
+  m_ChildControlWidth: 0
+  m_ChildControlHeight: 0
+  m_ChildScaleWidth: 0
+  m_ChildScaleHeight: 0
+  m_ReverseArrangement: 0
+--- !u!223 &9139192
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9139188}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 2
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 0
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 0
+  m_TargetDisplay: 0
+--- !u!1001 &88422796
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 341767822}
+    m_Modifications:
+    - target: {fileID: 313780837398406903, guid: 91d606a51ad427c4a9e10409d938623c, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 313780837398406903, guid: 91d606a51ad427c4a9e10409d938623c, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 313780837398406903, guid: 91d606a51ad427c4a9e10409d938623c, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 313780837398406903, guid: 91d606a51ad427c4a9e10409d938623c, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 313780837398406903, guid: 91d606a51ad427c4a9e10409d938623c, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 313780837398406903, guid: 91d606a51ad427c4a9e10409d938623c, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 313780837398406903, guid: 91d606a51ad427c4a9e10409d938623c, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 313780837398406903, guid: 91d606a51ad427c4a9e10409d938623c, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0.16
+      objectReference: {fileID: 0}
+    - target: {fileID: 313780837398406903, guid: 91d606a51ad427c4a9e10409d938623c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 313780837398406903, guid: 91d606a51ad427c4a9e10409d938623c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 313780837398406903, guid: 91d606a51ad427c4a9e10409d938623c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 313780837398406903, guid: 91d606a51ad427c4a9e10409d938623c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 313780837398406903, guid: 91d606a51ad427c4a9e10409d938623c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 313780837398406903, guid: 91d606a51ad427c4a9e10409d938623c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 313780837398406903, guid: 91d606a51ad427c4a9e10409d938623c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 313780837398406903, guid: 91d606a51ad427c4a9e10409d938623c, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 313780837398406903, guid: 91d606a51ad427c4a9e10409d938623c, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 313780837398406903, guid: 91d606a51ad427c4a9e10409d938623c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 313780837398406903, guid: 91d606a51ad427c4a9e10409d938623c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 313780837398406903, guid: 91d606a51ad427c4a9e10409d938623c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3000063063608321325, guid: 91d606a51ad427c4a9e10409d938623c, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 645183e3ad0f5c24d86858d5a4532a20, type: 3}
+    - target: {fileID: 4524322932543626571, guid: 91d606a51ad427c4a9e10409d938623c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4524322932543626571, guid: 91d606a51ad427c4a9e10409d938623c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4524322932543626571, guid: 91d606a51ad427c4a9e10409d938623c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1729591710}
+    - target: {fileID: 4524322932543626571, guid: 91d606a51ad427c4a9e10409d938623c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4524322932543626571, guid: 91d606a51ad427c4a9e10409d938623c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnPlaceholderDeckClicked
+      objectReference: {fileID: 0}
+    - target: {fileID: 4524322932543626571, guid: 91d606a51ad427c4a9e10409d938623c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: _Kimi.Scripts.Core.MainController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 4524322932543626571, guid: 91d606a51ad427c4a9e10409d938623c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 4865737575893354653, guid: 91d606a51ad427c4a9e10409d938623c, type: 3}
+      propertyPath: m_Name
+      value: Deck
+      objectReference: {fileID: 0}
+    - target: {fileID: 4865737575893354653, guid: 91d606a51ad427c4a9e10409d938623c, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 91d606a51ad427c4a9e10409d938623c, type: 3}
+--- !u!224 &88422797 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 313780837398406903, guid: 91d606a51ad427c4a9e10409d938623c, type: 3}
+  m_PrefabInstance: {fileID: 88422796}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &88422798 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4865737575893354653, guid: 91d606a51ad427c4a9e10409d938623c, type: 3}
+  m_PrefabInstance: {fileID: 88422796}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &165035533
 GameObject:
   m_ObjectHideFlags: 0
@@ -186,7 +434,7 @@ GameObject:
   - component: {fileID: 171366537}
   - component: {fileID: 171366539}
   m_Layer: 0
-  m_Name: PlayerTableCardsContainer
+  m_Name: DurakPlayerTableCardsContainer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -412,7 +660,7 @@ GameObject:
   - component: {fileID: 304143680}
   - component: {fileID: 304143682}
   m_Layer: 0
-  m_Name: PlayerHandCardsContainer
+  m_Name: DurakPlayerHandCardsContainer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -515,7 +763,7 @@ GameObject:
   - component: {fileID: 306659655}
   - component: {fileID: 306659654}
   m_Layer: 0
-  m_Name: CompanionHandCardsContainer
+  m_Name: DurakCompanionHandCardsContainer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -589,6 +837,42 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
+--- !u!1 &341767821
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 341767822}
+  m_Layer: 0
+  m_Name: DeckContainer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &341767822
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 341767821}
+  m_LocalRotation: {x: 0, y: 0, z: -0.7071068, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 88422797}
+  m_Father: {fileID: 9139189}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -90}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0.12, y: 0.16}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &438966769
 GameObject:
   m_ObjectHideFlags: 0
@@ -1341,6 +1625,11 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!1 &1044164725 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2998728584603157210, guid: 17a1fd92b6eb9674084a302ca6024a42, type: 3}
+  m_PrefabInstance: {fileID: 1524001918}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1052264554
 GameObject:
   m_ObjectHideFlags: 0
@@ -1494,7 +1783,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1122209653}
   m_Layer: 0
-  m_Name: DurakCardsContainers
+  m_Name: CardsContainers
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1518,6 +1807,7 @@ Transform:
   - {fileID: 171366536}
   - {fileID: 1542000689}
   - {fileID: 1695750007}
+  - {fileID: 9139189}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1196845004
@@ -2197,6 +2487,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2998728584603157210, guid: 17a1fd92b6eb9674084a302ca6024a42, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3277912425167051959, guid: 17a1fd92b6eb9674084a302ca6024a42, type: 3}
       propertyPath: m_Name
       value: ENVIRONMENT
@@ -2241,6 +2535,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8948714612834011573, guid: 17a1fd92b6eb9674084a302ca6024a42, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2268,7 +2566,6 @@ GameObject:
   - component: {fileID: 1535158305}
   - component: {fileID: 1535158306}
   - component: {fileID: 1535158304}
-  - component: {fileID: 1535158309}
   - component: {fileID: 1535158307}
   - component: {fileID: 1535158308}
   - component: {fileID: 1535158313}
@@ -2314,6 +2611,18 @@ GameObject:
   - component: {fileID: 1535158341}
   - component: {fileID: 1535158340}
   - component: {fileID: 1535158339}
+  - component: {fileID: 1535158354}
+  - component: {fileID: 1535158353}
+  - component: {fileID: 1535158358}
+  - component: {fileID: 1535158357}
+  - component: {fileID: 1535158356}
+  - component: {fileID: 1535158355}
+  - component: {fileID: 1535158359}
+  - component: {fileID: 1535158360}
+  - component: {fileID: 1535158362}
+  - component: {fileID: 1535158361}
+  - component: {fileID: 1535158363}
+  - component: {fileID: 1535158364}
   m_Layer: 0
   m_Name: CoreDialogue
   m_TagString: Untagged
@@ -2334,20 +2643,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 1
-  scrollPos: {x: -245.98767, y: 235.44823}
+  scrollPos: {x: 189.11836, y: 355.74957}
   variablesScrollPos: {x: 0, y: 0}
   variablesExpanded: 1
   blockViewHeight: 400
-  zoom: 1
+  zoom: 0.72999996
   scrollViewRect:
     serializedVersion: 2
     x: -343
     y: -340
     width: 1114
     height: 859
-  selectedBlocks: []
-  selectedCommands: []
-  variables: []
+  selectedBlocks:
+  - {fileID: 1535158305}
+  selectedCommands:
+  - {fileID: 1535158307}
+  variables:
+  - {fileID: 1535158359}
   description: Handler for the game's core dialogues
   stepPause: 0
   colorCommands: 1
@@ -2633,7 +2945,7 @@ MonoBehaviour:
   shiftOffset: {x: 0, y: 0}
   move: 0
   shiftIntoPlace: 0
-  waitUntilFinished: 0
+  waitUntilFinished: 1
 --- !u!114 &1535158305
 MonoBehaviour:
   m_ObjectHideFlags: 2
@@ -2660,7 +2972,7 @@ MonoBehaviour:
   eventHandler: {fileID: 1535158306}
   commandList:
   - {fileID: 1535158304}
-  - {fileID: 1535158309}
+  - {fileID: 1535158364}
   - {fileID: 1535158307}
   - {fileID: 1535158308}
   - {fileID: 1535158313}
@@ -2695,7 +3007,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Fungus::Fungus.Say
   itemId: 19
   indentLevel: 0
-  storyText: Hey! It's nice to see a familiar face around the place...
+  storyText: Hey! Thanks for having me here, it's nice to hang out sometimes...
   description: 
   character: {fileID: 2033821994}
   portrait: {fileID: 0}
@@ -2735,24 +3047,6 @@ MonoBehaviour:
   stopVoiceover: 1
   waitForVO: 0
   setSayDialog: {fileID: 0}
---- !u!114 &1535158309
-MonoBehaviour:
-  m_ObjectHideFlags: 2
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1535158283}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3315ad2ebb85443909a1203d56d9344e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Fungus::Fungus.Wait
-  itemId: 18
-  indentLevel: 0
-  _duration:
-    floatRef: {fileID: 0}
-    floatVal: 0.7
-  durationOLD: 0
 --- !u!114 &1535158310
 MonoBehaviour:
   m_ObjectHideFlags: 2
@@ -3508,7 +3802,7 @@ MonoBehaviour:
   itemId: 25
   blockName: AskCardRukesClarity
   description: Safety net for the player if they don't know the rules of Durak
-  eventHandler: {fileID: 0}
+  eventHandler: {fileID: 1535158356}
   commandList:
   - {fileID: 1535158336}
   - {fileID: 1535158335}
@@ -3879,6 +4173,275 @@ MonoBehaviour:
   - {fileID: 1535158347}
   - {fileID: 1535158339}
   suppressAllAutoSelections: 0
+--- !u!114 &1535158353
+MonoBehaviour:
+  m_ObjectHideFlags: 2
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1535158283}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d7d417659cd54a6787f70f763950c34, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Fungus::Fungus.MessageReceived
+  parentBlock: {fileID: 1535158354}
+  suppressBlockAutoSelect: 0
+  message: StartCardsAfterRefusal
+--- !u!114 &1535158354
+MonoBehaviour:
+  m_ObjectHideFlags: 2
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1535158283}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d3d73aef2cfc4f51abf34ac00241f60, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Fungus::Fungus.Block
+  nodeRect:
+    serializedVersion: 2
+    x: -46.13086
+    y: -208.77142
+    width: 181.48
+    height: 40
+  tint: {r: 1, g: 1, b: 1, a: 1}
+  useCustomTint: 0
+  itemId: 63
+  blockName: StartCardsAfterRefusal
+  description: After refusing to play straight away, the companion starts a new game
+    if you pick up the cards.
+  eventHandler: {fileID: 1535158353}
+  commandList:
+  - {fileID: 1535158358}
+  - {fileID: 1535158357}
+  - {fileID: 1535158355}
+  suppressAllAutoSelections: 0
+--- !u!114 &1535158355
+MonoBehaviour:
+  m_ObjectHideFlags: 2
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1535158283}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c43743931d28f43f89eced820d907351, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Fungus::Fungus.SendMessage
+  itemId: 66
+  indentLevel: 0
+  messageTarget: 0
+  _message:
+    stringRef: {fileID: 0}
+    stringVal: AskRulesClarity
+  messageOLD: 
+--- !u!114 &1535158356
+MonoBehaviour:
+  m_ObjectHideFlags: 2
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1535158283}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d7d417659cd54a6787f70f763950c34, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Fungus::Fungus.MessageReceived
+  parentBlock: {fileID: 1535158337}
+  suppressBlockAutoSelect: 0
+  message: AskRulesClarity
+--- !u!114 &1535158357
+MonoBehaviour:
+  m_ObjectHideFlags: 2
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1535158283}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec422cd568a9c4a31ad7c36d0572b9da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Fungus::Fungus.Say
+  itemId: 65
+  indentLevel: 0
+  storyText: I knew you'd be down for a game of cards
+  description: 
+  character: {fileID: 2033821994}
+  portrait: {fileID: 0}
+  voiceOverClip: {fileID: 0}
+  showAlways: 1
+  showCount: 1
+  extendPrevious: 0
+  fadeWhenDone: 1
+  waitForClick: 1
+  stopVoiceover: 1
+  waitForVO: 0
+  setSayDialog: {fileID: 0}
+--- !u!114 &1535158358
+MonoBehaviour:
+  m_ObjectHideFlags: 2
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1535158283}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ac5ce55bc698fa4290939ef6e426501, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Fungus::Fungus.Portrait
+  itemId: 64
+  indentLevel: 0
+  display: 1
+  stage: {fileID: 1668100805}
+  character: {fileID: 2033821994}
+  replacedCharacter: {fileID: 0}
+  portrait: {fileID: 21300000, guid: 9ef471981c29114438650ba2cefa1c0f, type: 3}
+  offset: 0
+  fromPosition: {fileID: 0}
+  toPosition: {fileID: 0}
+  facing: 0
+  useDefaultSettings: 1
+  fadeDuration: 0.5
+  moveDuration: 1
+  shiftOffset: {x: 0, y: 0}
+  move: 0
+  shiftIntoPlace: 0
+  waitUntilFinished: 0
+--- !u!114 &1535158359
+MonoBehaviour:
+  m_ObjectHideFlags: 2
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1535158283}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4580f28dd8581476b810b38eea2f1316, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Fungus::Fungus.StringVariable
+  scope: 0
+  key: NextLine
+  value: 
+--- !u!114 &1535158360
+MonoBehaviour:
+  m_ObjectHideFlags: 2
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1535158283}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d3d73aef2cfc4f51abf34ac00241f60, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Fungus::Fungus.Block
+  nodeRect:
+    serializedVersion: 2
+    x: -90.48822
+    y: 15.483351
+    width: 240
+    height: 40
+  tint: {r: 1, g: 1, b: 1, a: 1}
+  useCustomTint: 0
+  itemId: 67
+  blockName: SayNextLineCrossedArmsApprehensive
+  description: The companion says the next dialogue line, with his arms crossed and
+    an apprehensive expression
+  eventHandler: {fileID: 1535158362}
+  commandList:
+  - {fileID: 1535158361}
+  - {fileID: 1535158363}
+  suppressAllAutoSelections: 0
+--- !u!114 &1535158361
+MonoBehaviour:
+  m_ObjectHideFlags: 2
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1535158283}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ac5ce55bc698fa4290939ef6e426501, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Fungus::Fungus.Portrait
+  itemId: 68
+  indentLevel: 0
+  display: 1
+  stage: {fileID: 1668100805}
+  character: {fileID: 2033821994}
+  replacedCharacter: {fileID: 0}
+  portrait: {fileID: 21300000, guid: 1dee8bee0dc4a674db52cb370ed338d5, type: 3}
+  offset: 0
+  fromPosition: {fileID: 0}
+  toPosition: {fileID: 0}
+  facing: 0
+  useDefaultSettings: 1
+  fadeDuration: 0.5
+  moveDuration: 1
+  shiftOffset: {x: 0, y: 0}
+  move: 0
+  shiftIntoPlace: 0
+  waitUntilFinished: 0
+--- !u!114 &1535158362
+MonoBehaviour:
+  m_ObjectHideFlags: 2
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1535158283}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d7d417659cd54a6787f70f763950c34, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Fungus::Fungus.MessageReceived
+  parentBlock: {fileID: 1535158360}
+  suppressBlockAutoSelect: 0
+  message: SayNextLineCrossedArmsApprehensive
+--- !u!114 &1535158363
+MonoBehaviour:
+  m_ObjectHideFlags: 2
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1535158283}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec422cd568a9c4a31ad7c36d0572b9da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Fungus::Fungus.Say
+  itemId: 69
+  indentLevel: 0
+  storyText: '{$NextLine}'
+  description: 
+  character: {fileID: 2033821994}
+  portrait: {fileID: 0}
+  voiceOverClip: {fileID: 0}
+  showAlways: 1
+  showCount: 1
+  extendPrevious: 0
+  fadeWhenDone: 1
+  waitForClick: 1
+  stopVoiceover: 1
+  waitForVO: 0
+  setSayDialog: {fileID: 0}
+--- !u!114 &1535158364
+MonoBehaviour:
+  m_ObjectHideFlags: 2
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1535158283}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17a200dbd67304446a3019434503338a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Fungus::Fungus.CallMethod
+  itemId: 70
+  indentLevel: 0
+  targetObject: {fileID: 1729591709}
+  methodName: ShowCoffeePots
+  delay: 0
 --- !u!1 &1542000688
 GameObject:
   m_ObjectHideFlags: 0
@@ -3891,7 +4454,7 @@ GameObject:
   - component: {fileID: 1542000691}
   - component: {fileID: 1542000690}
   m_Layer: 0
-  m_Name: CompanionTableCardsContainer
+  m_Name: DurakCompanionTableCardsContainer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4181,7 +4744,7 @@ GameObject:
   - component: {fileID: 1695750008}
   - component: {fileID: 1695750010}
   m_Layer: 0
-  m_Name: DeckAndPileContainer
+  m_Name: DurakDeckAndPileContainer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4306,6 +4869,8 @@ MonoBehaviour:
   dialogue: {fileID: 1535158284}
   cardGameController: {fileID: 823766846}
   companionContainer: {fileID: 1015669146}
+  coffeePots: {fileID: 1044164725}
+  placeholderDeck: {fileID: 88422798}
 --- !u!4 &1729591711
 Transform:
   m_ObjectHideFlags: 0
