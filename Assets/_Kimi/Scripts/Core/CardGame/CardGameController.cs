@@ -10,6 +10,7 @@ namespace _Kimi.Scripts.Core.CardGame
     public class CardGameController: MonoBehaviour
     {
         public event Action<bool> OnGameEnd;
+        public event Action<int, bool, bool, bool> OnPlayerMove;
         private List<CardData> _deck;
         private GameState _gameState;
         [SerializeField] private PlayerHandController playerHandController;
@@ -57,6 +58,29 @@ namespace _Kimi.Scripts.Core.CardGame
             this.playerHandController.FlushAll();
             this.cpuHandController.FlushAll();
             this.deckAndPileController.FlushAll();
+        }
+
+        public void PerformCpuMove()
+        {
+            this.cpuHandController.SelectCards(this.deckAndPileController.TopOfPile);
+            foreach (var card in this.cpuHandController.selected)
+            {
+                this.deckAndPileController.AddToPile(card);
+                this.CheckAndFlushPile();
+            }
+            this.cpuHandController.PlaySelected();
+
+            this.CheckMoveAdmissibilityAndPickUpPile(this.cpuHandController);
+
+            this.DrawFromDeck(this.cpuHandController);
+
+            this.CheckMovePossibilityAndPickUpPile(this.playerHandController);
+            
+            if (this._deck.Count == 0 && this.cpuHandController.handSize == 0 && this.cpuHandController.coveredCards == 0)
+            {
+                this.ClearTable();
+                this.OnGameEnd?.Invoke(false);
+            }
         }
 
         private static List<CardData> GenerateShuffledDeck()
@@ -143,52 +167,37 @@ namespace _Kimi.Scripts.Core.CardGame
                 default:
                     if (this.playerHandController.selected.Count > 0)
                     {
+                        bool hasPlayerFlushedPile = false;
                         foreach (var selectedCard in this.playerHandController.selected)
                         {
                             this.deckAndPileController.AddToPile(selectedCard);
-                            this.CheckAndFlushPile();
+                            hasPlayerFlushedPile = this.CheckAndFlushPile();
                         }
                         this.playerHandController.PlaySelected();
                     
-                        this.CheckMoveAdmissibilityAndPickUpPile(this.playerHandController);
+                        var wasMoveInadmissible = this.CheckMoveAdmissibilityAndPickUpPile(this.playerHandController);
 
                         this.DrawFromDeck(this.playerHandController);
+
+                        var didCpuDraw = this.CheckMovePossibilityAndPickUpPile(this.cpuHandController);
 
                         if (this._deck.Count == 0 && this.playerHandController.handSize == 0 && this.playerHandController.coveredCards == 0)
                         {
                             this.ClearTable();
                             this.OnGameEnd?.Invoke(true);
                             break;
-                        }
-
-                        this.CheckMovePossibilityAndPickUpPile(this.cpuHandController);
-
-                        this.cpuHandController.SelectCards(this.deckAndPileController.TopOfPile);
-                        foreach (var card in this.cpuHandController.selected)
-                        {
-                            this.deckAndPileController.AddToPile(card);
-                            this.CheckAndFlushPile();
-                        }
-                        this.cpuHandController.PlaySelected();
-
-                        this.CheckMoveAdmissibilityAndPickUpPile(this.cpuHandController);
-
-                        this.DrawFromDeck(this.cpuHandController);
-
-                        if (this._deck.Count == 0 && this.cpuHandController.handSize == 0 && this.cpuHandController.coveredCards == 0)
-                        {
-                            this.ClearTable();
-                            this.OnGameEnd?.Invoke(false);
-                            break;
-                        }
-
-                        this.CheckMovePossibilityAndPickUpPile(this.playerHandController);
+                        } else this.OnPlayerMove?.Invoke(
+                            this.deckAndPileController.GetDeckSize(),
+                            hasPlayerFlushedPile,
+                            wasMoveInadmissible,
+                            didCpuDraw
+                        );
                     }
                     break;
             }
         }
 
-        private void CheckAndFlushPile()
+        private bool CheckAndFlushPile()
         {
             var pile = this.deckAndPileController.GetPileContent();
             if (
@@ -199,16 +208,43 @@ namespace _Kimi.Scripts.Core.CardGame
                     && pile[^2] == pile[^3]
                     && pile[^3] == pile[^4]
                 )
-            ) this.deckAndPileController.FlushPile();
+            )
+            {
+                this.deckAndPileController.FlushPile();
+                return true;
+            } else return false;
         }
 
-        private void CheckMoveAdmissibilityAndPickUpPile(HandController player)
+        private bool CheckMoveAdmissibilityAndPickUpPile(HandController player)
         {
             var pile = this.deckAndPileController.GetPileContent();
             if (
                 pile.Count > 2
                 && !MoveChecker.IsMoveAdmissible(pile[^2], pile[^1])
-            ) this.PickUpPile(player);
+            )
+            {
+                this.PickUpPile(player);
+                return true;
+            } else return false;
+        }
+
+        private bool CheckMovePossibilityAndPickUpPile(HandController player)
+        {
+            if (
+                (
+                    player.CountAvailableMoves(FieldType.Hand, this.deckAndPileController.TopOfPile) == 0
+                    && player.handSize != 0
+                )
+                || (
+                    player.CountAvailableMoves(FieldType.TableOpen, this.deckAndPileController.TopOfPile) == 0
+                    && player.handSize == 0
+                    && player.openCards != 0
+                )
+            )
+            {
+                this.PickUpPile(player);
+                return true;
+            } else return false;
         }
 
         private void PickUpPile(HandController player)
@@ -228,21 +264,6 @@ namespace _Kimi.Scripts.Core.CardGame
                 player.Deal(FieldType.Hand, this._deck[0]);
                 this._deck.Remove(this._deck[0]);
             }
-        }
-
-        private void CheckMovePossibilityAndPickUpPile(HandController player)
-        {
-            if (
-                (
-                    player.CountAvailableMoves(FieldType.Hand, this.deckAndPileController.TopOfPile) == 0
-                    && player.handSize != 0
-                )
-                || (
-                    player.CountAvailableMoves(FieldType.TableOpen, this.deckAndPileController.TopOfPile) == 0
-                    && player.handSize == 0
-                    && player.openCards != 0
-                )
-            ) this.PickUpPile(player);
         }
     }
 }
