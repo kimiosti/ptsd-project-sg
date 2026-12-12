@@ -1,5 +1,4 @@
 ﻿using System.IO;
-using Unity.Android.Gradle.Manifest;
 using Application = UnityEngine.Application;
 
 namespace _Kimi.Scripts.Core.Saves
@@ -22,7 +21,6 @@ namespace _Kimi.Scripts.Core.Saves
             if (!File.Exists(Application.persistentDataPath + "/" + SaveFileName))
                 File.Create(Application.persistentDataPath + "/" + SaveFileName).Close();
             File.WriteAllText(Application.persistentDataPath + "/" + SaveFileName, chapter.ToString());
-            
         }
     }
 }
