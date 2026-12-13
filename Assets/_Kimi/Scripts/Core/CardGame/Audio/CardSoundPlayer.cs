@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace _Kimi.Assets.Scripts.Core.CardGame.Audio
+namespace _Kimi.Scripts.Core.CardGame.Audio
 {
     public static class CardSoundPlayer
     {

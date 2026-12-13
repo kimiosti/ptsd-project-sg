@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using _Kimi.Assets.Scripts.Core.CardGame.Audio;
+using _Kimi.Scripts.Core.CardGame.Audio;
 using _Kimi.Scripts.Core.Utils;
 using _Kimi.Scripts.Gameplay.CardGame;
 using UnityEngine;
