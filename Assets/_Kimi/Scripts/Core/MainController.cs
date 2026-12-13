@@ -109,7 +109,6 @@ namespace _Kimi.Scripts.Core
 
         private void OnPlayerDurakMove(int deckSize, bool wasPileFlushed, bool wasMoveInadmissible, bool didCpuDraw)
         {
-            this.dialogue.SendFungusMessage("CardMoveInterlude");
             if (wasPileFlushed)
             {
                 this.dialogue.SendFungusMessage("OnPlayerFlushPile");
@@ -138,8 +137,11 @@ namespace _Kimi.Scripts.Core
                     this.dialogue.SetStringVariable("NextLine", line);
                     this.dialogue.SendFungusMessage("SayNextLineCardsApprehensive");
                 }
-            }
+            } else this.dialogue.SendFungusMessage("CardMoveInterlude");
+        }
 
+        private void StartCpuMove()
+        {
             this.cardGameController.PerformCpuMove();
         }
 
