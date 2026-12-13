@@ -33,6 +33,11 @@ namespace _Kimi.Scripts.UI.CardGame
             canGroup.alpha = visible ? 1.0f : 0.0f;
         }
 
+        public bool IsVisible()
+        {
+            return canGroup.alpha > 0.0f;
+        }
+
         public void SetClickable(bool clickable)
         {
             canGroup.blocksRaycasts = clickable;
