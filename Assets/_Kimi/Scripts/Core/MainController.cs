@@ -18,6 +18,7 @@ namespace _Kimi.Scripts.Core
         private ChapterDialogueManager _dialogueManager = new();
         private int _chapterNumber;
         private bool _isDeckStillFull;
+        private bool _companionSaidBothLines;
         private bool _forceLocked;
         [SerializeField] private Flowchart dialogue;
         [SerializeField] private CardGameController cardGameController;
@@ -128,8 +129,9 @@ namespace _Kimi.Scripts.Core
                     this.dialogue.SetStringVariable("NextLine", line);
                     this.dialogue.SendFungusMessage("SayNextLineCardsApprehensive");
                 }
-            } else if (!this._isDeckStillFull && deckSize == 0)
+            } else if (!this._isDeckStillFull && !this._companionSaidBothLines && deckSize == 0)
             {
+                this._companionSaidBothLines = true;
                 var line = this._dialogueManager.GetNextLine();
 
                 if (line != "")
@@ -169,6 +171,7 @@ namespace _Kimi.Scripts.Core
                     case GameState.Durak:
                         this.cardGameController.StartGame();
                         this._isDeckStillFull = true;
+                        this._companionSaidBothLines = false;
                         break;
                     case GameState.Solitaire:
                         this.dialogue.SendFungusMessage("MissingSolitaireDisclaimer");
