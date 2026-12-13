@@ -2,26 +2,26 @@
 using _Kimi.Scripts.Core.CardGame;
 using _Kimi.Scripts.Core.Dialogue;
 using _Kimi.Scripts.Core.Saves;
+using _Kimi.Scripts.Core.Solitaire;
 using _Kimi.Scripts.Core.Timer;
 using Fungus;
 using UnityEngine;
 using UnityEngine.UI;
 
-// TODO - implement solitaire logic
-
 namespace _Kimi.Scripts.Core
 {
     public class MainController: MonoBehaviour
     {
-        private GameState _gameState = GameState.Waiting;
+        private GameState _gameState;
         private Button _companionButton;
-        private ChapterDialogueManager _dialogueManager = new();
+        private ChapterDialogueManager _dialogueManager;
         private int _chapterNumber;
         private bool _isDeckStillFull;
         private bool _companionSaidBothLines;
         private bool _forceLocked;
         [SerializeField] private Flowchart dialogue;
         [SerializeField] private CardGameController cardGameController;
+        [SerializeField] private SolitaireController solitaireController;
         [SerializeField] private GameObject companionContainer;
         [SerializeField] private GameObject coffeePots;
         [SerializeField] private GameObject placeholderDeck;
@@ -68,11 +68,52 @@ namespace _Kimi.Scripts.Core
             this.placeholderDeck.SetActive(true);
         }
 
+        public void StartCpuMove()
+        {
+            this.cardGameController.PerformCpuMove();
+        }
+
+        public void StartSolitaireGame()
+        {
+            this.solitaireController.InitGameParams();
+            this.LayCardsForSolitaireRound();
+        }
+
+        public void LayCardsForSolitaireRound()
+        {
+            this.solitaireController.ClearTable();
+            this.solitaireController.LayCardsForNewRound();            
+        }
+
+        public void StartSolitaireRound()
+        {
+            this.solitaireController.CoverCardsForRoundStart();
+        }
+
+        public void ClearSolitaireCardsPair()
+        {
+            this.solitaireController.ClearFlipped();
+        }
+
+        public void ExitFromSolitaire()
+        {
+            this.solitaireController.ClearTable();
+            this.ShowPlaceholderDeck();
+            this._gameState = GameState.Waiting;
+        }
+
         private void Awake()
         {
             this._companionButton = this.companionContainer.GetComponent<Button>();
             this.cardGameController.OnPlayerMove += this.OnPlayerDurakMove;
             this.cardGameController.OnGameEnd += this.OnDurakGameOver;
+            this.solitaireController.OnCardsLaidForNewRound += this.OnSolitaireCardsLaidForNewround;
+            this.solitaireController.OnBadSolitaireMove += this.OnBadSolitaireMove;
+            this.solitaireController.OnGoodSolitaireMove += this.OnGoodSolitaireMove;
+            this.solitaireController.OnSolitaireTableClear += this.OnSolitaireTableClear;
+            this._dialogueManager = new();
+
+            if (LockHandler.IsGameLocked()) this.StateTransition(GameState.Waiting);
         }
 
         private void Update()
@@ -142,9 +183,27 @@ namespace _Kimi.Scripts.Core
             } else this.dialogue.SendFungusMessage("CardMoveInterlude");
         }
 
-        private void StartCpuMove()
+        private void OnSolitaireCardsLaidForNewround(double memorySeconds)
         {
-            this.cardGameController.PerformCpuMove();
+            this.dialogue.SetFloatVariable("SolitaireWaitTime", (float)memorySeconds);
+            this.dialogue.SendFungusMessage("SolitaireCardsLaidForNewRound");
+        }
+
+        private void OnBadSolitaireMove()
+        {
+            this.dialogue.SendFungusMessage("SolitaireBadMove");
+        }
+
+        private void OnGoodSolitaireMove()
+        {
+            this.dialogue.SendFungusMessage("SolitaireGoodMove");
+        }
+
+        private void OnSolitaireTableClear()
+        {
+            this.solitaireController.ClearTable();
+            this.solitaireController.UpdateGameParams();
+            this.dialogue.SendFungusMessage("SolitaireTableClear");
         }
 
         private void StateTransition(GameState state)
@@ -174,9 +233,7 @@ namespace _Kimi.Scripts.Core
                         this._companionSaidBothLines = false;
                         break;
                     case GameState.Solitaire:
-                        this.dialogue.SendFungusMessage("MissingSolitaireDisclaimer");
-                        this.ShowPlaceholderDeck(); // TODO - remove on solitaire implemented
-                        this._gameState = GameState.Waiting; // TODO - remove on solitaire implemented
+                        this.dialogue.SendFungusMessage("StartSolitaire");
                         break;
                     case GameState.Farewell:
                         this.dialogue.SendFungusMessage("FarewellChapter" + this._chapterNumber);
