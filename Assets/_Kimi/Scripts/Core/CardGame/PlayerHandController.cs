@@ -1,3 +1,4 @@
+using _Kimi.Assets.Scripts.Core.CardGame.Audio;
 using _Kimi.Scripts.Gameplay.CardGame;
 using _Kimi.Scripts.UI.CardGame;
 using UnityEngine;
@@ -7,7 +8,12 @@ namespace _Kimi.Scripts.Core.CardGame
     public class PlayerHandController: HandController
     {
         private const float SHIFT_AMOUNT = 0.06f;
-        
+
+        private void Awake()
+        {
+            this.CardAudioSource = this.handContainer.GetComponent<AudioSource>();
+        }
+
         public override void SwapCards(CardData tableCard, CardData handCard)
         {
             this.selected.Clear();
@@ -45,7 +51,8 @@ namespace _Kimi.Scripts.Core.CardGame
                     0,
                     isSelected ? SHIFT_AMOUNT : -SHIFT_AMOUNT,
                     0
-                );    
+                );
+                CardSoundPlayer.PlayRandomCardPlayedSound(this.CardAudioSource);
             }
         }
     }

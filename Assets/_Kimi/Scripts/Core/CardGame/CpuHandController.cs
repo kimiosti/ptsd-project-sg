@@ -1,11 +1,19 @@
 using System.Collections.Generic;
 using _Kimi.Scripts.Gameplay.CardGame;
 using _Kimi.Scripts.UI.CardGame;
+using UnityEngine;
 
 namespace _Kimi.Scripts.Core.CardGame
 {
     public class CpuHandController: HandController
     {
+        [SerializeField] private GameObject companion;
+
+        private void Awake()
+        {
+            this.CardAudioSource = this.companion.GetComponent<AudioSource>();  
+        }
+
         public void SelectCards(CardData topOfPile)
         {
             if (this.handSize > 0)

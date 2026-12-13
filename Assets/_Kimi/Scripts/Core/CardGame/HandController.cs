@@ -12,6 +12,7 @@ namespace _Kimi.Scripts.Core.CardGame
         public int handSize;
         public int openCards;
         public int coveredCards;
+        public AudioSource CardAudioSource { get; protected set; }
         public readonly List<CardData> selected = new();
         [SerializeField] private bool isPlayer;
         [SerializeField] protected GameObject cardPrefab;
