@@ -1,4 +1,4 @@
-using _Kimi.Assets.Scripts.Core.CardGame.Audio;
+using _Kimi.Scripts.Core.CardGame.Audio;
 using _Kimi.Scripts.Gameplay.CardGame;
 using _Kimi.Scripts.UI.CardGame;
 using UnityEngine;
