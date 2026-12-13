@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using _Kimi.Assets.Scripts.Core.CardGame.Audio;
 using _Kimi.Scripts.Core.Utils;
 using _Kimi.Scripts.Gameplay.CardGame;
 using UnityEngine;
@@ -69,6 +70,7 @@ namespace _Kimi.Scripts.Core.CardGame
                 this.CheckAndFlushPile();
             }
             this.cpuHandController.PlaySelected();
+            CardSoundPlayer.PlayRandomCardPlayedSound(this.cpuHandController.CardAudioSource);
 
             this.CheckMoveAdmissibilityAndPickUpPile(this.cpuHandController);
 
@@ -111,6 +113,7 @@ namespace _Kimi.Scripts.Core.CardGame
                     } else if (field == FieldType.TableOpen && this.playerHandController.selected.Count > 0)
                     {
                         this.playerHandController.SwapCards(card, this.playerHandController.selected[0]);
+                        CardSoundPlayer.PlayRandomCardPlayedSound(this.playerHandController.CardAudioSource);
                     }
                     break;
 
@@ -174,6 +177,7 @@ namespace _Kimi.Scripts.Core.CardGame
                             hasPlayerFlushedPile = this.CheckAndFlushPile();
                         }
                         this.playerHandController.PlaySelected();
+                        CardSoundPlayer.PlayRandomCardPlayedSound(this.playerHandController.CardAudioSource);
                     
                         var wasMoveInadmissible = this.CheckMoveAdmissibilityAndPickUpPile(this.playerHandController);
 
