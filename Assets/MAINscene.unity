@@ -557,7 +557,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 304143678}
   m_LocalRotation: {x: 0.27059805, y: 0.6532815, z: -0.27059805, w: 0.6532815}
-  m_LocalPosition: {x: 0, y: 0, z: -0.13600004}
+  m_LocalPosition: {x: 0, y: 0, z: 0.0039999485}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -567,7 +567,7 @@ RectTransform:
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -0.502, y: 1.434}
   m_SizeDelta: {x: 0.7, y: 0.5}
-  m_Pivot: {x: 0.7, y: 0.5}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!223 &304143681
 Canvas:
   m_ObjectHideFlags: 0
@@ -2627,21 +2627,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 1
-  scrollPos: {x: -1003.84015, y: 335.4833}
+  scrollPos: {x: 162.84468, y: 445.4292}
   variablesScrollPos: {x: 0, y: 0}
   variablesExpanded: 1
   blockViewHeight: 400
-  zoom: 0.6100004
+  zoom: 0.5800004
   scrollViewRect:
     serializedVersion: 2
     x: -343
     y: -340
     width: 1114
     height: 859
-  selectedBlocks:
-  - {fileID: 1535158452}
-  selectedCommands:
-  - {fileID: 1535158454}
+  selectedBlocks: []
+  selectedCommands: []
   variables:
   - {fileID: 1535158359}
   - {fileID: 1535158429}
@@ -3751,7 +3749,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Fungus::Fungus.Say
   itemId: 26
   indentLevel: 0
-  storyText: I'm thinking we play Durak. Do you know the rules?
+  storyText: I'm thinking we play Idiot. Do you know the rules?
   description: 
   character: {fileID: 2033821994}
   portrait: {fileID: 0}
