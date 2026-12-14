@@ -9,6 +9,7 @@ namespace _Kimi.Scripts.Core.CardGame
     public abstract class HandController: MonoBehaviour
     {
         public event Action<FieldType, CardData> OnCardClicked;
+        public event Action OnGameStalling;
         public int handSize;
         public int openCards;
         public int coveredCards;
@@ -87,7 +88,7 @@ namespace _Kimi.Scripts.Core.CardGame
             }
         }
 
-        public void PlaySelected()
+        public virtual void PlaySelected()
         {
             foreach (var cardData in this.selected)
             {
@@ -152,6 +153,11 @@ namespace _Kimi.Scripts.Core.CardGame
             this.openCards = this.tableOpen.Count;
             this.tableCovered.Clear();
             this.coveredCards = this.tableCovered.Count;
+        }
+
+        protected void InvokeGameStallingEvent()
+        {
+            this.OnGameStalling?.Invoke();
         }
 
         private void AddTo(GameObject container, FieldType field, CardData card)

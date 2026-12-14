@@ -7,7 +7,10 @@ namespace _Kimi.Scripts.Core.CardGame
 {
     public class CpuHandController: HandController
     {
+        private const int MAX_CONSECUTIVE_SAME_MOVES = 3;
         [SerializeField] private GameObject companion;
+        private List<CardData> _lastPlayed = new();
+        private int _countConsecutive = 0;
 
         private void Awake()
         {
@@ -26,6 +29,31 @@ namespace _Kimi.Scripts.Core.CardGame
             {
                 this.PickFirst(this.tableCovered);
             }
+        }
+
+        public override void PlaySelected()
+        {
+            var playingSameCard = false;
+            foreach (var selectedCard in this.selected)
+            {
+                if (this._lastPlayed.Contains(selectedCard))
+                {
+                    playingSameCard = true;
+                }
+            }
+
+            if (playingSameCard == false) this._countConsecutive = 0;
+            else this._countConsecutive++;
+
+            this._lastPlayed = new List<CardData>(this.selected);
+            Debug.Log(this._lastPlayed == this.selected);
+
+            if (this._countConsecutive == MAX_CONSECUTIVE_SAME_MOVES)
+            {
+                this.InvokeGameStallingEvent();
+            }
+
+            base.PlaySelected();
         }
 
         private void PickFirst(Dictionary<CardView, CardData> collection)
