@@ -10,6 +10,7 @@ namespace _Kimi.Scripts.Core.CardGame
 {
     public class CardGameController: MonoBehaviour
     {
+        public event Action OnGameStalling;
         public event Action<bool> OnGameEnd;
         public event Action<int, bool, bool, bool> OnPlayerMove;
         private List<CardData> _deck;
@@ -20,8 +21,9 @@ namespace _Kimi.Scripts.Core.CardGame
 
         private void Awake()
         {
-            this.playerHandController.OnCardClicked += HandleCardClick;
-            this.deckAndPileController.OnPileClicked += HandlePileClick;
+            this.playerHandController.OnCardClicked += this.HandleCardClick;
+            this.deckAndPileController.OnPileClicked += this.HandlePileClick;
+            this.cpuHandController.OnGameStalling += this.HandleCardGameStalling;
         }
 
         public void StartGame()
@@ -95,6 +97,11 @@ namespace _Kimi.Scripts.Core.CardGame
 
             deck.Shuffle();
             return deck;
+        }
+
+        private void HandleCardGameStalling()
+        {
+            this.OnGameStalling?.Invoke();
         }
 
         private void HandleCardClick(FieldType field, CardData card)

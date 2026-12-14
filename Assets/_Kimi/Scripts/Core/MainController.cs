@@ -18,6 +18,7 @@ namespace _Kimi.Scripts.Core
         private int _chapterNumber;
         private bool _isDeckStillFull;
         private bool _companionSaidBothLines;
+        private bool _isChapterOver;
         private bool _forceLocked;
         [SerializeField] private Flowchart dialogue;
         [SerializeField] private CardGameController cardGameController;
@@ -102,6 +103,17 @@ namespace _Kimi.Scripts.Core
             this._gameState = GameState.Waiting;
         }
 
+        public void HandleCardGameStalling()
+        {
+            this.dialogue.SendFungusMessage("CardGameTie");
+        }
+
+        public void EndCardGameWithATie()
+        {
+            if (this._isChapterOver) this.StateTransition(GameState.Farewell);
+            else this.StateTransition(GameState.Durak);
+        }
+
         private void Awake()
         {
             this._companionButton = this.companionContainer.GetComponent<Button>();
@@ -111,6 +123,7 @@ namespace _Kimi.Scripts.Core
             this.solitaireController.OnBadSolitaireMove += this.OnBadSolitaireMove;
             this.solitaireController.OnGoodSolitaireMove += this.OnGoodSolitaireMove;
             this.solitaireController.OnSolitaireTableClear += this.OnSolitaireTableClear;
+            this.cardGameController.OnGameStalling += this.HandleCardGameStalling;
             this._dialogueManager = new();
 
             if (LockHandler.IsGameLocked()) this.StateTransition(GameState.Waiting);
@@ -169,7 +182,7 @@ namespace _Kimi.Scripts.Core
                 {
                     this.dialogue.SetStringVariable("NextLine", line);
                     this.dialogue.SendFungusMessage("SayNextLineCardsApprehensive");
-                }
+                } else this._isChapterOver = true;
             } else if (!this._isDeckStillFull && !this._companionSaidBothLines && deckSize == 0)
             {
                 this._companionSaidBothLines = true;
@@ -179,7 +192,7 @@ namespace _Kimi.Scripts.Core
                 {
                     this.dialogue.SetStringVariable("NextLine", line);
                     this.dialogue.SendFungusMessage("SayNextLineCardsApprehensive");
-                }
+                } else this._isChapterOver = true;
             } else this.dialogue.SendFungusMessage("CardMoveInterlude");
         }
 
@@ -219,6 +232,7 @@ namespace _Kimi.Scripts.Core
                 {
                     case GameState.Welcome:
                         this.dialogue.SendFungusMessage("WelcomeChapter" + this._chapterNumber);
+                        this._isChapterOver = false;
                         break;
                     case GameState.Waiting:
                         this.dialogue.SendFungusMessage("WaitingForCompanion");
